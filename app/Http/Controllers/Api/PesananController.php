@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PesananRequest;
 use App\Http\Resources\PesananResource;
 use App\Http\Resources\PublicPesananResource;
 use App\Models\Konser;
 use App\Models\Pesanan;
 use App\Services\PesananService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class PesananController extends Controller
@@ -58,13 +58,11 @@ class PesananController extends Controller
         return new PesananResource($pesanan->refresh()->load('konser', 'ticketType'));
     }
 
-    public function store(Request $request, Konser $konser): JsonResponse
+    public function store(PesananRequest $request, Konser $konser): JsonResponse
     {
-        $pesanan = $this->orders->buat($konser, $request->all());
+        $pesanan = $this->orders->buat($konser, $request->validated());
 
-        return (new PublicPesananResource($pesanan))
-            ->response()
-            ->setStatusCode(201)
+        return response()->json(['data' => $pesanan->booking_response], 201)
             ->header('Cache-Control', 'private, no-store')->header('Referrer-Policy', 'no-referrer');
     }
 }

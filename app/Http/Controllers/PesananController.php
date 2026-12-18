@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PesananRequest;
 use App\Models\Konser;
 use App\Models\Pesanan;
 use App\Services\PesananService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class PesananController extends Controller
 {
@@ -24,12 +27,16 @@ class PesananController extends Controller
     {
         $konser->load('ticketTypes');
 
-        return view('pesanan-create', compact('konser'));
+        return view('pesanan-create', ['konser' => $konser, 'daftarTipe' => $konser->ticketTypes, 'actionKey' => (string) Str::uuid()]);
     }
 
-    public function store(Request $request, Konser $konser): RedirectResponse
+    public function store(PesananRequest $request, Konser $konser): RedirectResponse|Response
     {
-        $pesanan = $this->orders->buat($konser, $request->all());
+        try {
+            $pesanan = $this->orders->buat($konser, $request->validated());
+        } catch (ConflictHttpException $error) {
+            return response()->view('pesanan-conflict', compact('konser'), 409);
+        }
 
         $request->session()->put('last_booking_code', $pesanan->kode_pesanan);
 

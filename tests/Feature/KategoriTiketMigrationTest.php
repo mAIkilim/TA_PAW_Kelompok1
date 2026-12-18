@@ -40,8 +40,8 @@ class KategoriTiketMigrationTest extends TestCase
         $this->assertTrue(app(PesananService::class)->batal($order));
         $this->assertDatabaseHas('ticket_types', ['id' => $after['ticket_type_id'], 'sisa' => 10]);
         $this->assertFalse(Schema::hasTable('activity_logs'));
-        // Roll back the four additive A/G migrations, preserving baseline history.
-        Artisan::call('migrate:rollback', ['--step' => 4, '--force' => true]);
+        // Roll back the five additive A/G/I migrations, preserving baseline history.
+        Artisan::call('migrate:rollback', ['--step' => 5, '--force' => true]);
         $this->assertFalse(Schema::hasTable('ticket_types'));
         $this->assertFalse(Schema::hasColumn('pesanans', 'ticket_type_id'));
         $this->assertDatabaseHas('pesanans', ['id' => $id, 'harga_satuan' => 75000, 'total' => 150000]);

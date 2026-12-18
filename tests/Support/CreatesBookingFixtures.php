@@ -5,6 +5,7 @@ namespace Tests\Support;
 use App\Models\Konser;
 use App\Models\Promotor;
 use App\Models\TicketType;
+use Illuminate\Support\Str;
 
 trait CreatesBookingFixtures
 {
@@ -19,7 +20,7 @@ trait CreatesBookingFixtures
 
     private function payload(TicketType $category, int $quantity = 2, ?string $key = null): array
     {
-        return ['ticket_type_id' => $category->id,
+        return ['action_key' => $key ?? (string) Str::uuid(), 'ticket_type_id' => $category->id,
             'nama_pemesan' => 'Fixture buyer', 'email' => 'buyer@example.test', 'jumlah' => $quantity];
     }
 }

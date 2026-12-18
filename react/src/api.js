@@ -1,13 +1,14 @@
-const BASE = import.meta.env.VITE_API_BASE ?? '/api';
+const BASE = import.meta.env?.VITE_API_BASE ?? '/api';
 
 // Satu pintu untuk semua permintaan API: header JSON, parsing respons, dan pesan error yang terbaca.
 export async function ambilJson(path, opsi = {}) {
     const res = await fetch(`${BASE}${path}`, {
+        ...opsi,
         headers: {
             Accept: 'application/json',
             ...(opsi.body ? { 'Content-Type': 'application/json' } : {}),
+            ...opsi.headers,
         },
-        ...opsi,
     });
 
     const data = await res.json().catch(() => ({}));
@@ -15,7 +16,11 @@ export async function ambilJson(path, opsi = {}) {
     if (!res.ok) {
         // 422 Laravel mengirim {errors: {kolom: [pesan]}}; ambil semua pesan agar pengguna tahu penyebabnya.
         const pesanValidasi = data.errors ? Object.values(data.errors).flat().join(' ') : null;
-        throw new Error(pesanValidasi || data.message || 'Terjadi kesalahan. Coba lagi.');
+        throw Object.assign(new Error(pesanValidasi || data.message || 'Terjadi kesalahan. Coba lagi dengan kunci aksi yang sama.'), { status: res.status });
+    }
+
+    if (!data || typeof data.data !== 'object' || data.data === null) {
+        throw new Error('Respons server tidak valid. Ulangi permintaan dengan kunci aksi yang sama.');
     }
 
     return data;
