@@ -14,7 +14,7 @@ class KonserController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $daftarKonser = Konser::with('promotor')
+        $daftarKonser = Konser::with('promotor', 'ticketTypes')
             ->when($request->query('kota'), fn ($query, $kota) => $query->where('kota', $kota))
             ->orderBy('tanggal')
             ->get();
@@ -24,12 +24,12 @@ class KonserController extends Controller
 
     public function show(Konser $konser): KonserResource
     {
-        return new KonserResource($konser->load('promotor'));
+        return new KonserResource($konser->load('promotor', 'ticketTypes'));
     }
 
     public function store(Request $request): JsonResponse
     {
-        $konser = Konser::create($request->validate($this->aturan()));
+        $konser = Konser::create([...$request->validate($this->aturan()), 'sisa' => 0]);
 
         return (new KonserResource($konser))->response()->setStatusCode(201);
     }
@@ -38,7 +38,7 @@ class KonserController extends Controller
     {
         $konser->update($request->validate($this->aturan()));
 
-        return new KonserResource($konser->load('promotor'));
+        return new KonserResource($konser->load('promotor', 'ticketTypes'));
     }
 
     public function destroy(Konser $konser): Response|JsonResponse
@@ -61,7 +61,7 @@ class KonserController extends Controller
             'nama' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],
-            'sisa' => ['required', 'integer', 'min:0'],
+            'sisa' => ['prohibited'],
             'tanggal' => ['required', 'date'],
             'deskripsi' => ['nullable', 'string'],
         ];

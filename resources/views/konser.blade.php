@@ -44,7 +44,7 @@
             <td>{{ $konser->promotor->nama }}</td>
             <td>{{ $konser->kota }}</td>
             <td>{{ date('d-m-Y', strtotime($konser->tanggal)) }}</td>
-            <td>Rp{{ number_format($konser->harga, 0, ',', '.') }}</td>
+            <td>Rp{{ number_format($konser->hargaKatalog() ?? 0, 0, ',', '.') }}</td>
             <td>{{ $konser->sisa }}</td>
             <td>
                 @if ($konser->sisa > 10)
@@ -59,6 +59,7 @@
                 <a href="{{ route('konser.detail', ['id' => $konser->id]) }}"
                    class="btn btn-sm btn-primary">Detail</a>
                 @auth
+                    <a href="{{ route('jenis-tiket.index', $konser) }}" class="btn btn-sm btn-info">Kategori Tiket</a>
                     <a href="{{ route('konser.edit', ['id' => $konser->id]) }}"
                        class="btn btn-sm btn-warning">Edit</a>
                     <form action="{{ route('konser.destroy', ['id' => $konser->id]) }}"

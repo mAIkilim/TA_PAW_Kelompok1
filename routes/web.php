@@ -6,6 +6,7 @@ use App\Http\Controllers\KonserController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PromotorController;
+use App\Http\Controllers\TicketTypeController;
 use App\Models\Konser;
 use App\Models\Promotor;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,12 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Halaman admin: wajib login
 Route::middleware('auth')->group(function () {
+    // Kategori tiket (admin)
+    Route::get('/konser/{konser}/jenis-tiket', [TicketTypeController::class, 'index'])->name('jenis-tiket.index');
+    Route::post('/konser/{konser}/jenis-tiket', [TicketTypeController::class, 'store'])->name('jenis-tiket.store');
+    Route::put('/jenis-tiket/{ticketType}', [TicketTypeController::class, 'update'])->name('jenis-tiket.update');
+    Route::delete('/jenis-tiket/{ticketType}', [TicketTypeController::class, 'destroy'])->name('jenis-tiket.destroy');
+
     // Kelola konser
     Route::get('/konser/create', [KonserController::class, 'create'])
         ->name('konser.create');

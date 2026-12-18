@@ -12,7 +12,7 @@ class KonserController extends Controller
 {
     public function index(Request $request): View
     {
-        $daftarKonser = Konser::with('promotor')
+        $daftarKonser = Konser::with('promotor', 'ticketTypes')
             ->when($request->query('kota'), fn ($query, $kota) => $query->where('kota', $kota))
             ->orderBy('tanggal')
             ->get();
@@ -24,13 +24,15 @@ class KonserController extends Controller
 
     public function show($id): View
     {
-        $konser = Konser::with('promotor')->findOrFail($id);
+        $konser = Konser::with('promotor', 'ticketTypes')->findOrFail($id);
+
         return view('konser-detail', compact('konser'));
     }
 
     public function create(): View
     {
         $daftarPromotor = Promotor::orderBy('nama')->get();
+
         return view('konser-create', compact('daftarPromotor'));
     }
 
@@ -41,12 +43,12 @@ class KonserController extends Controller
             'nama' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],
-            'sisa' => ['required', 'integer', 'min:0'],
+            'sisa' => ['prohibited'],
             'tanggal' => ['required', 'date'],
             'deskripsi' => ['nullable', 'string'],
         ]);
 
-        Konser::create($data);
+        Konser::create([...$data, 'sisa' => 0]);
 
         return redirect()->route('konser.index')
             ->with('success', 'Konser berhasil ditambahkan.');
@@ -56,6 +58,7 @@ class KonserController extends Controller
     {
         $konser = Konser::findOrFail($id);
         $daftarPromotor = Promotor::orderBy('nama')->get();
+
         return view('konser-edit', compact('konser', 'daftarPromotor'));
     }
 
@@ -68,7 +71,7 @@ class KonserController extends Controller
             'nama' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],
-            'sisa' => ['required', 'integer', 'min:0'],
+            'sisa' => ['prohibited'],
             'tanggal' => ['required', 'date'],
             'deskripsi' => ['nullable', 'string'],
         ]);

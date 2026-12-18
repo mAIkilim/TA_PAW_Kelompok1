@@ -27,4 +27,18 @@ class Konser extends Model
     {
         return $this->hasMany(Pesanan::class);
     }
+
+    public function ticketTypes(): HasMany
+    {
+        return $this->hasMany(TicketType::class);
+    }
+
+    public function hargaKatalog(): ?int
+    {
+        $categories = $this->relationLoaded('ticketTypes') ? $this->ticketTypes : $this->ticketTypes()->get();
+        $available = $categories->where('sisa', '>', 0);
+        $price = ($available->isNotEmpty() ? $available : $categories)->min('harga');
+
+        return $price === null ? null : (int) $price;
+    }
 }
