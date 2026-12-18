@@ -52,11 +52,11 @@ class BookingIntegrationTest extends TestCase
     {
         [$concert, $category] = $this->concert();
         $payload = $this->payload($category);
-        $order = (new PesananService)->buat($concert, $payload);
+        $order = app(PesananService::class)->buat($concert, $payload);
         $snapshot = $order->booking_response;
         Cache::flush();
         session()->flush();
-        $replay = (new PesananService)->buat($concert->fresh(), $payload);
+        $replay = app(PesananService::class)->buat($concert->fresh(), $payload);
         $this->assertSame($order->id, $replay->id);
         $this->assertSame($snapshot, $replay->booking_response);
         $this->assertSame(hash('sha256', $payload['action_key']), $order->booking_key_hash);
@@ -65,7 +65,7 @@ class BookingIntegrationTest extends TestCase
         }
         $this->assertDatabaseCount('pesanans', 1);
         $this->assertSame(8, $category->fresh()->sisa);
-        $this->assertFalse(Schema::hasTable('activity_logs'));
+        $this->assertTrue(Schema::hasTable('activity_logs'));
     }
 
     public function test_order_code_collision_retries_within_three_attempts_without_extra_stock_deduction(): void
