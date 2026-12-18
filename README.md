@@ -36,3 +36,9 @@ npm --prefix react run dev
 Kategori tiket dan inventory telah diintegrasikan secara selektif. Lihat
 [catatan integrasi, atribusi dan pengujian](docs/INTEGRASI_FITUR_A.md).
 Jalankan `php vendor/phpunit/phpunit/phpunit` untuk tes SQLite in-memory terisolasi.
+
+## Integrasi Fitur I
+
+Batas pembelian dan durable idempotency tersedia bersama A/G, tanpa Activity Log.
+Lihat [kontrak booking, atribusi dan hasil tes](docs/INTEGRASI_FITUR_I.md).
+Klien API wajib menyertakan action key UUID v4 dan mempertahankannya saat retry.

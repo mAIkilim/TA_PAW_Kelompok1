@@ -8,6 +8,7 @@ use App\Models\Promotor;
 use App\Models\TicketType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -20,6 +21,7 @@ class KategoriTiketTest extends TestCase
         [$konser, $vip, $reguler] = $this->siapkanKonser();
 
         $this->post(route('pesanan.store', $konser), [
+            'action_key' => (string) Str::uuid(),
             'nama_pemesan' => 'Budi',
             'email' => 'budi@mail.test',
             'jumlah' => 2,
@@ -42,6 +44,7 @@ class KategoriTiketTest extends TestCase
         $vip->update(['sisa' => 4]); // Jumlah uji tetap di bawah batas beli, jadi yang diuji stok.
 
         $this->post(route('pesanan.store', $konser), [
+            'action_key' => (string) Str::uuid(),
             'nama_pemesan' => 'Budi',
             'email' => 'budi@mail.test',
             'jumlah' => 5,
@@ -58,6 +61,7 @@ class KategoriTiketTest extends TestCase
         $konser = $this->buatKonser();
 
         $this->post(route('pesanan.store', $konser), [
+            'action_key' => (string) Str::uuid(),
             'nama_pemesan' => 'Budi',
             'email' => 'budi@mail.test',
             'jumlah' => 1,
@@ -73,6 +77,7 @@ class KategoriTiketTest extends TestCase
         [, $vipLain] = $this->siapkanKonser('Konser Lain');
 
         $this->post(route('pesanan.store', $konser), [
+            'action_key' => (string) Str::uuid(),
             'nama_pemesan' => 'Budi',
             'email' => 'budi@mail.test',
             'jumlah' => 1,
@@ -112,6 +117,7 @@ class KategoriTiketTest extends TestCase
         [$konser, $vip] = $this->siapkanKonser();
 
         $this->postJson("/api/konser/{$konser->id}/pesanan", [
+            'action_key' => (string) Str::uuid(),
             'nama_pemesan' => 'Budi',
             'email' => 'budi@mail.test',
             'jumlah' => 2,

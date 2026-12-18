@@ -98,10 +98,10 @@ class PublicOrderTest extends TestCase
         }
     }
 
-    public function test_public_checkout_hides_identity_and_ignores_supplied_code_without_purchase_limit_or_replay(): void
+    public function test_public_checkout_hides_identity_ignores_supplied_code_and_replays(): void
     {
         [$concert, $category] = $this->concert(20);
-        $payload = [...$this->payload($category, 6), 'kode_pesanan' => 'AAAAAAAAAAAA'];
+        $payload = [...$this->payload($category, 5), 'kode_pesanan' => 'AAAAAAAAAAAA'];
         $first = $this->postJson("/api/konser/$concert->id/pesanan", $payload)->assertCreated();
         $second = $this->postJson("/api/konser/$concert->id/pesanan", $payload)->assertCreated();
         foreach ([$first, $second] as $response) {
@@ -110,9 +110,9 @@ class PublicOrderTest extends TestCase
             }
             $this->assertNotSame('AAAAAAAAAAAA', $response->json('data.kode_pesanan'));
         }
-        $this->assertNotSame($first->json('data.kode_pesanan'), $second->json('data.kode_pesanan'));
-        $this->assertDatabaseCount('pesanans', 2);
-        $this->assertSame(8, $category->fresh()->sisa);
+        $this->assertSame($first->json(), $second->json());
+        $this->assertDatabaseCount('pesanans', 1);
+        $this->assertSame(15, $category->fresh()->sisa);
     }
 
     public function test_web_lookup_rejects_array_input_and_is_rate_limited(): void

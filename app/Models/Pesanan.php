@@ -25,6 +25,13 @@ class Pesanan extends Model
         'status',
     ];
 
+    protected $hidden = ['booking_key_hash', 'booking_fingerprint', 'booking_response'];
+
+    protected function casts(): array
+    {
+        return ['booking_response' => 'array'];
+    }
+
     protected static function booted(): void
     {
         // Satu tempat untuk semua jalan pembuatan pesanan (web, API, seeder, test).

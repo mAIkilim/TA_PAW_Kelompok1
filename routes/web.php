@@ -8,6 +8,7 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PromotorController;
 use App\Http\Controllers\PublicOrderController;
 use App\Http\Controllers\TicketTypeController;
+use App\Http\Middleware\BookingRateLimit;
 use App\Models\Konser;
 use App\Models\Promotor;
 use Illuminate\Support\Facades\Route;
@@ -32,7 +33,7 @@ Route::get('/konser/{id}', [KonserController::class, 'show'])
 Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
     ->whereNumber('konser')->name('pesanan.create');
 Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
-    ->whereNumber('konser')->name('pesanan.store');
+    ->whereNumber('konser')->middleware(BookingRateLimit::class)->name('pesanan.store');
 
 // Login dan logout admin
 Route::get('/login', [AuthController::class, 'showLogin'])
