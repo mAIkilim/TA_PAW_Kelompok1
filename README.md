@@ -125,7 +125,7 @@ Build frontend membutuhkan `VITE_API_BASE` dan `VITE_LARAVEL_URL` publik. Migrat
 | Nama | NPM | Kontribusi |
 | --- | --- | --- |
 | Dylan Arya Immanuel Suhadi | 240712776 | Fitur A dan I |
-| Michael Lim | 230712366 | Fitur G dan J, UI, serta finalisasi |
+| Michael Lim | 230712366 | Fitur G dan J |
 
 ## Atribusi
 
