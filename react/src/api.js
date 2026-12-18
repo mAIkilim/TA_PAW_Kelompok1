@@ -1,4 +1,6 @@
-const BASE = import.meta.env?.VITE_API_BASE ?? '/api';
+import { apiBase } from './config.mjs';
+
+const BASE = apiBase(import.meta.env?.VITE_API_BASE);
 
 // Satu pintu untuk semua permintaan API: header JSON, parsing respons, dan pesan error yang terbaca.
 export async function ambilJson(path, opsi = {}) {

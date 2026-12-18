@@ -67,7 +67,7 @@ class PublicOrderTest extends TestCase
         $cancelled = $service->buat($concert, $this->payload($category));
         $service->bayar($paid);
         $service->batal($cancelled);
-        foreach ([[$paid, 'lunas', 'Lunas'], [$cancelled, 'batal', 'Batal']] as [$order, $status, $label]) {
+        foreach ([[$paid, 'lunas', 'Lunas'], [$cancelled, 'batal', 'Dibatalkan']] as [$order, $status, $label]) {
             $this->post(route('pesanan.cari'), ['kode' => strtolower($order->kode_pesanan)])->assertOk()
                 ->assertSee($label)->assertSee($order->kode_pesanan)->assertDontSee($order->email);
             $this->getJson('/api/pesanan/cek/'.$order->kode_pesanan)->assertOk()->assertJsonPath('data.status', $status);
