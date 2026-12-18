@@ -34,12 +34,14 @@ class KategoriTiketMigrationTest extends TestCase
             $this->assertSame($value, $after[$key], $key);
         }
         $this->assertDatabaseHas('ticket_types', ['id' => $after['ticket_type_id'], 'konser_id' => $concert, 'nama' => 'Reguler', 'harga' => 100000, 'sisa' => 8]);
+        $this->assertMatchesRegularExpression('/^[A-Z0-9]{12}$/', $after['kode_pesanan']);
+        $this->getJson('/api/pesanan/cek/'.$after['kode_pesanan'])->assertOk()->assertJsonPath('data.total', 150000);
         $order = Pesanan::findOrFail($id);
         $this->assertTrue(app(PesananService::class)->batal($order));
         $this->assertDatabaseHas('ticket_types', ['id' => $after['ticket_type_id'], 'sisa' => 10]);
         $this->assertFalse(Schema::hasTable('activity_logs'));
-        // Roll back only the three additive A migrations, preserving baseline history.
-        Artisan::call('migrate:rollback', ['--step' => 3, '--force' => true]);
+        // Roll back the four additive A/G migrations, preserving baseline history.
+        Artisan::call('migrate:rollback', ['--step' => 4, '--force' => true]);
         $this->assertFalse(Schema::hasTable('ticket_types'));
         $this->assertFalse(Schema::hasColumn('pesanans', 'ticket_type_id'));
         $this->assertDatabaseHas('pesanans', ['id' => $id, 'harga_satuan' => 75000, 'total' => 150000]);

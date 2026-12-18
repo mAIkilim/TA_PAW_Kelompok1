@@ -160,3 +160,17 @@ input {
         font-size: 1.25rem;
     }
 }
+
+/* Guest tracking, adapted from the final project's Fitur G. */
+.tracking-page { max-width: 700px; margin: auto; }
+.tracking-hero { text-align: center; margin-bottom: 2rem; }
+.tracking-icon svg { width: 48px; height: 48px; }
+.tracking-input, .kode, .order-reference { font-family: monospace; letter-spacing: .12em; }
+.hasil-cek { margin-top: 2rem; padding: 1.5rem; border: 1px solid #ddd; border-radius: 12px; }
+.summary-row, .summary-total { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.result-code { margin: 1rem 0; display: grid; gap: .5rem; }
+.order-progress { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; }
+.order-progress svg { width: 18px; height: 18px; }
+.complete { color: #167343; }
+.cancelled { color: #b42318; }
+.tracking-back { margin: 2rem 0; }

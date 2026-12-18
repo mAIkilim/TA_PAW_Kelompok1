@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Pesanan extends Model
 {
@@ -23,6 +24,22 @@ class Pesanan extends Model
         'total',
         'status',
     ];
+
+    protected static function booted(): void
+    {
+        // Satu tempat untuk semua jalan pembuatan pesanan (web, API, seeder, test).
+        static::creating(function (Pesanan $pesanan) {
+            if ($pesanan->kode_pesanan) {
+                return;
+            }
+
+            do {
+                $kode = Str::upper(Str::random(12));
+            } while (static::where('kode_pesanan', $kode)->exists());
+
+            $pesanan->kode_pesanan = $kode;
+        });
+    }
 
     public function ticketType(): BelongsTo
     {
