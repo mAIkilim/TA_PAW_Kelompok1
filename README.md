@@ -30,3 +30,9 @@ npm --prefix react run dev
 - Laravel (Blade dan API): http://127.0.0.1:8000
 - React: http://localhost:5173
 
+
+## Integrasi Fitur A
+
+Kategori tiket dan inventory telah diintegrasikan secara selektif. Lihat
+[catatan integrasi, atribusi dan pengujian](docs/INTEGRASI_FITUR_A.md).
+Jalankan `php vendor/phpunit/phpunit/phpunit` untuk tes SQLite in-memory terisolasi.

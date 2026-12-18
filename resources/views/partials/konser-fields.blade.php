@@ -45,15 +45,7 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
-    <div class="col-md-4 mb-3">
-        <label for="sisa" class="form-label">Sisa Tiket</label>
-        <input type="number" min="0" name="sisa" id="sisa"
-               class="form-control @error('sisa') is-invalid @enderror"
-               value="{{ old('sisa', $konser->sisa ?? '') }}">
-        @error('sisa')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
+    <p>Harga jual dan stok dikelola melalui Kategori Tiket setelah konser disimpan.</p>
     <div class="col-md-4 mb-3">
         <label for="tanggal" class="form-label">Tanggal</label>
         <input type="date" name="tanggal" id="tanggal"

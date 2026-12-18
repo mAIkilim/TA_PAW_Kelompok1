@@ -9,8 +9,15 @@
         <p class="text-muted mb-1">Promotor: {{ $konser->promotor->nama }}</p>
         <p class="text-muted mb-1">Kota: {{ $konser->kota }}</p>
         <p class="mb-1">Tanggal: {{ date('d-m-Y', strtotime($konser->tanggal)) }}</p>
-        <p class="mb-1">Harga: Rp{{ number_format($konser->harga, 0, ',', '.') }}</p>
+        <p class="mb-1">Harga: Rp{{ number_format($konser->hargaKatalog() ?? 0, 0, ',', '.') }}</p>
         <p>Sisa tiket: {{ $konser->sisa }}</p>
+        <table class="table"><thead><tr><th>Kategori</th><th>Harga</th><th>Stok</th></tr></thead><tbody>
+        @forelse ($konser->ticketTypes as $tipe)
+            <tr><td>{{ $tipe->nama }}</td><td>Rp{{ number_format($tipe->harga, 0, ',', '.') }}</td><td>{{ $tipe->sisa }}</td></tr>
+        @empty
+            <tr><td colspan="3">Belum ada kategori tiket.</td></tr>
+        @endforelse
+        </tbody></table>
         @if ($konser->deskripsi)
             <p>{!! nl2br(e($konser->deskripsi)) !!}</p>
         @endif

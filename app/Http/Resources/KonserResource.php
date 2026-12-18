@@ -13,10 +13,17 @@ class KonserResource extends JsonResource
             'id' => $this->id,
             'nama' => $this->nama,
             'kota' => $this->kota,
-            'harga' => $this->harga,
-            'sisa' => $this->sisa,
+            'harga' => $this->resource->hargaKatalog(),
+            'sisa' => (int) $this->ticketTypes->sum('sisa'),
             'tanggal' => $this->tanggal,
             'promotor' => $this->whenLoaded('promotor', fn () => $this->promotor->nama),
+            'ticket_types' => $this->whenLoaded('ticketTypes', fn () => $this->ticketTypes
+                ->map(fn ($tipe) => [
+                    'id' => $tipe->id,
+                    'nama' => $tipe->nama,
+                    'harga' => $tipe->harga,
+                    'sisa' => $tipe->sisa,
+                ])->values()->all()),
         ];
     }
 }
