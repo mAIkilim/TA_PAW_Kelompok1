@@ -108,7 +108,7 @@ class InventoryConsistencyTest extends TestCase
     {
         [$concert, $category] = $this->concert();
         $other = app(TicketInventoryService::class)->create($concert, ['nama' => 'Reguler', 'harga' => 100000, 'sisa' => 0]);
-        $this->getJson("/api/konser/$concert->id")->assertOk()->assertJsonPath('data.harga', 200000);
+        $this->getJson("/api/konser/$concert->id")->assertOk()->assertJsonPath('data.harga', 200000)->assertJsonPath('data.batas_pembelian', 5);
         app(TicketInventoryService::class)->update($category, ['sisa' => 0]);
         $this->getJson("/api/konser/$concert->id")->assertOk()->assertJsonPath('data.harga', 100000)->assertJsonPath('data.sisa', 0);
         app(TicketInventoryService::class)->delete($category);

@@ -22,10 +22,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        RateLimiter::for('order-lookup', fn (Request $request) => Limit::perMinute(30)->by('order-lookup:'.$request->ip()));
-
         RateLimiter::for('login', function (Request $request) {
-            return Limit::perMinute(5)->by($request->input('email').'|'.$request->ip());
+            $email = $request->input('email');
+            $identity = is_string($email) ? strtolower(trim($email)) : 'invalid';
+
+            return [Limit::perMinute(15)->by('login-ip:'.$request->ip()),
+                Limit::perMinute(5)->by('login-account:'.hash('sha256', $identity).'|'.$request->ip())];
         });
+        RateLimiter::for('order-lookup', fn (Request $request) => Limit::perMinute(30)
+            ->by('order-lookup:'.$request->ip()));
     }
 }

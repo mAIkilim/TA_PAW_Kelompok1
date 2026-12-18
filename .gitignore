@@ -27,3 +27,37 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Keep all local environment variants private; retain safe examples.
+.env.*
+!.env.example
+!react/.env.example
+
+# Local backups, databases and QA exports are never release source.
+*.bak
+*.backup
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.enc
+*.har
+/tmp/
+/output/
+/artifacts/
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+
+# Additional private and temporary files
+*.zip
+*.7z
+*.pem
+*.p12
+DEMO_LOCAL_ACCESS.txt
+/public/uploads/
+/storage/app/private/

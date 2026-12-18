@@ -15,6 +15,7 @@ class KonserController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
+        $request->validate(['kota' => ['bail', 'nullable', 'string', 'max:100']]);
         $daftarKonser = Konser::with('promotor', 'ticketTypes')
             ->when($request->query('kota'), fn ($query, $kota) => $query->where('kota', $kota))
             ->orderBy('tanggal')

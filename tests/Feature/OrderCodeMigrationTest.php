@@ -3,15 +3,35 @@
 namespace Tests\Feature;
 
 use Illuminate\Database\QueryException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\Support\CreatesBookingFixtures;
+use Tests\Support\DatabaseSafety;
 use Tests\TestCase;
 
 class OrderCodeMigrationTest extends TestCase
 {
-    use CreatesBookingFixtures, RefreshDatabase;
+    use CreatesBookingFixtures;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        DatabaseSafety::assertSafe($this->app);
+        Artisan::call('migrate:fresh', ['--force' => true]);
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->app) {
+            DatabaseSafety::assertSafe($this->app);
+            Artisan::call('migrate:fresh', ['--force' => true]);
+            RefreshDatabaseState::$migrated = false;
+        }
+        parent::tearDown();
+    }
 
     public function test_upgrade_backfills_distinct_codes_preserves_history_and_rolls_back(): void
     {
@@ -41,7 +61,7 @@ class OrderCodeMigrationTest extends TestCase
             DB::transaction(fn () => DB::table('pesanans')->where('id', $ids[1])->update(['kode_pesanan' => $codes[0]]));
             $this->fail('Duplicate code must be rejected by the database');
         } catch (QueryException $exception) {
-            $this->assertStringContainsString('UNIQUE', $exception->getMessage());
+            $this->assertInstanceOf(UniqueConstraintViolationException::class, $exception);
         }
         $migration->down();
         $this->assertFalse(Schema::hasColumn('pesanans', 'kode_pesanan'));

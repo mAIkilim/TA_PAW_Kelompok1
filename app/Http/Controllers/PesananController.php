@@ -27,7 +27,7 @@ class PesananController extends Controller
     {
         $konser->load('ticketTypes');
 
-        return view('pesanan-create', ['konser' => $konser, 'daftarTipe' => $konser->ticketTypes, 'actionKey' => (string) Str::uuid()]);
+        return view('pesanan-create', ['konser' => $konser, 'daftarTipe' => $konser->ticketTypes->sortBy('nama')->values(), 'actionKey' => (string) Str::uuid()]);
     }
 
     public function store(PesananRequest $request, Konser $konser): RedirectResponse|Response

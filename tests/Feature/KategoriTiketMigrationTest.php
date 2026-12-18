@@ -8,18 +8,25 @@ use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\DatabaseSafety;
 use Tests\TestCase;
 
 class KategoriTiketMigrationTest extends TestCase
 {
     protected function tearDown(): void
     {
+        if ($this->app) {
+            DatabaseSafety::assertSafe($this->app);
+            Artisan::call('migrate:fresh', ['--force' => true]);
+        }
         RefreshDatabaseState::$migrated = false;
         parent::tearDown();
     }
 
     public function test_baseline_upgrade_preserves_order_prices_and_backfills_regular_category(): void
     {
+        DatabaseSafety::assertSafe($this->app);
+        Artisan::call('db:wipe', ['--force' => true]);
         $paths = array_map(fn ($file) => 'database/migrations/'.basename($file), array_filter(
             glob(database_path('migrations/*.php')), fn ($file) => basename($file) < '2026_11_25'
         ));
