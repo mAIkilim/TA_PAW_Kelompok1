@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Promotor;
+use App\Services\AdminCatalogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,6 +13,7 @@ class PromotorController extends Controller
     public function index(): View
     {
         $daftarPromotor = Promotor::withCount('konsers')->orderBy('nama')->get();
+
         return view('promotor', compact('daftarPromotor'));
     }
 
@@ -27,7 +29,7 @@ class PromotorController extends Controller
             'kontak' => ['required', 'string', 'max:255'],
         ]);
 
-        Promotor::create($data);
+        app(AdminCatalogService::class)->create(Promotor::class, $data);
 
         return redirect()->route('promotor.index')
             ->with('success', 'Promotor berhasil ditambahkan.');
@@ -36,6 +38,7 @@ class PromotorController extends Controller
     public function edit($id): View
     {
         $promotor = Promotor::findOrFail($id);
+
         return view('promotor-edit', compact('promotor'));
     }
 
@@ -48,7 +51,7 @@ class PromotorController extends Controller
             'kontak' => ['required', 'string', 'max:255'],
         ]);
 
-        $promotor->update($data);
+        app(AdminCatalogService::class)->update($promotor, $data);
 
         return redirect()->route('promotor.index')
             ->with('success', 'Promotor berhasil diubah.');
@@ -58,12 +61,10 @@ class PromotorController extends Controller
     {
         $promotor = Promotor::findOrFail($id);
 
-        if ($promotor->konsers()->exists()) {
+        if (! app(AdminCatalogService::class)->delete($promotor)) {
             return redirect()->route('promotor.index')
                 ->with('error', 'Promotor masih punya konser, tidak bisa dihapus.');
         }
-
-        $promotor->delete();
 
         return redirect()->route('promotor.index')
             ->with('success', 'Promotor berhasil dihapus.');

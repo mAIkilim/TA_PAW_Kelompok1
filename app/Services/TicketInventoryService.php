@@ -8,12 +8,15 @@ use Illuminate\Support\Facades\DB;
 
 class TicketInventoryService
 {
+    public function __construct(private ActivityLogService $activity) {}
+
     public function create(Konser $concert, array $data): TicketType
     {
         return DB::transaction(function () use ($concert, $data) {
             $parent = Konser::lockForUpdate()->findOrFail($concert->id);
 
             $category = $parent->ticketTypes()->create($data);
+            $this->activity->record('ticket_type.created', $category);
 
             return $category;
         }, 5);
@@ -24,7 +27,9 @@ class TicketInventoryService
         return DB::transaction(function () use ($category, $data) {
             Konser::lockForUpdate()->findOrFail($category->konser_id);
             $current = TicketType::where('konser_id', $category->konser_id)->lockForUpdate()->findOrFail($category->id);
+            $before = $this->activity->snapshot($current);
             $current->update($data);
+            $this->activity->record('ticket_type.updated', $current, $before);
 
             return $current;
         }, 5);
@@ -39,6 +44,7 @@ class TicketInventoryService
                 return false;
             }
             $current->delete();
+            $this->activity->record('ticket_type.deleted', $current);
 
             return true;
         }, 5);

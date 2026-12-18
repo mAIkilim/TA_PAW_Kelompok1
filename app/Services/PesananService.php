@@ -14,6 +14,8 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class PesananService
 {
+    public function __construct(private ActivityLogService $activity) {}
+
     public function buat(Konser $konser, array $input): Pesanan
     {
         $data = BookingAction::canonical((int) $konser->id, $input);
@@ -92,7 +94,9 @@ class PesananService
             if ($order->status !== Pesanan::MENUNGGU_BAYAR) {
                 return false;
             }
+            $before = $this->activity->snapshot($order);
             $order->update(['status' => Pesanan::LUNAS]);
+            $this->activity->record('order.paid', $order, $before);
 
             return true;
         }, 5);
@@ -112,7 +116,9 @@ class PesananService
                 throw ValidationException::withMessages(['ticket_type_id' => 'Kategori pesanan historis tidak valid. Periksa referensinya sebelum membatalkan.']);
             }
             $category->increment('sisa', $order->jumlah);
+            $before = $this->activity->snapshot($order);
             $order->update(['status' => Pesanan::BATAL]);
+            $this->activity->record('order.cancelled', $order, $before);
 
             return true;
         }, 5);

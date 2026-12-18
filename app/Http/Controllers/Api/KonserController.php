@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\KonserResource;
 use App\Models\Konser;
+use App\Services\AdminCatalogService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -29,27 +30,25 @@ class KonserController extends Controller
 
     public function store(Request $request): JsonResponse
     {
-        $konser = Konser::create([...$request->validate($this->aturan()), 'sisa' => 0]);
+        $konser = app(AdminCatalogService::class)->create(Konser::class, [...$request->validate($this->aturan()), 'sisa' => 0]);
 
         return (new KonserResource($konser))->response()->setStatusCode(201);
     }
 
     public function update(Request $request, Konser $konser): KonserResource
     {
-        $konser->update($request->validate($this->aturan()));
+        $konser = app(AdminCatalogService::class)->update($konser, $request->validate($this->aturan()));
 
         return new KonserResource($konser->load('promotor', 'ticketTypes'));
     }
 
     public function destroy(Konser $konser): Response|JsonResponse
     {
-        if ($konser->pesanans()->exists()) {
+        if (! app(AdminCatalogService::class)->delete($konser)) {
             return response()->json([
                 'message' => 'Konser tidak dapat dihapus karena masih memiliki pesanan.',
             ], 409);
         }
-
-        $konser->delete();
 
         return response()->noContent();
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KonserController;
@@ -95,3 +96,5 @@ Route::middleware('auth')->group(function () {
 Route::get('/pesanan/konfirmasi', [PublicOrderController::class, 'confirmation'])->name('pesanan.konfirmasi');
 Route::get('/cek-pesanan', [PublicOrderController::class, 'tracking'])->name('pesanan.cek');
 Route::post('/cek-pesanan', [PublicOrderController::class, 'tracking'])->middleware('throttle:order-lookup')->name('pesanan.cari');
+
+Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->middleware('auth')->name('activity-logs.index');

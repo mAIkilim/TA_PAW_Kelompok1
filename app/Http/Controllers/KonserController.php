@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Konser;
 use App\Models\Promotor;
+use App\Services\AdminCatalogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -48,7 +49,7 @@ class KonserController extends Controller
             'deskripsi' => ['nullable', 'string'],
         ]);
 
-        Konser::create([...$data, 'sisa' => 0]);
+        app(AdminCatalogService::class)->create(Konser::class, [...$data, 'sisa' => 0]);
 
         return redirect()->route('konser.index')
             ->with('success', 'Konser berhasil ditambahkan.');
@@ -76,7 +77,7 @@ class KonserController extends Controller
             'deskripsi' => ['nullable', 'string'],
         ]);
 
-        $konser->update($data);
+        app(AdminCatalogService::class)->update($konser, $data);
 
         return redirect()->route('konser.index')
             ->with('success', 'Konser berhasil diubah.');
@@ -87,12 +88,10 @@ class KonserController extends Controller
         $konser = Konser::findOrFail($id);
 
         // Pesanan merujuk konser ini; tanpa pesan ini pengguna hanya melihat error 500 dari database.
-        if ($konser->pesanans()->exists()) {
+        if (! app(AdminCatalogService::class)->delete($konser)) {
             return redirect()->route('konser.index')
                 ->with('error', 'Konser tidak dapat dihapus karena masih memiliki pesanan.');
         }
-
-        $konser->delete();
 
         return redirect()->route('konser.index')
             ->with('success', 'Konser berhasil dihapus.');
