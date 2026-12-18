@@ -132,6 +132,6 @@ class PublicOrderTest extends TestCase
         Sanctum::actingAs(User::factory()->create(), ['pesanan:baca']);
         $this->getJson('/api/admin/pesanan')->assertOk()->assertJsonPath('data.0.email', $order->email)
             ->assertJsonPath('data.0.id', $order->id)->assertJsonPath('data.0.kode_pesanan', $order->kode_pesanan);
-        $this->actingAs(User::factory()->create())->get('/pesanan')->assertOk()->assertSee($order->kode_pesanan);
+        $this->actingAs(User::factory()->create(), 'web')->get('/pesanan')->assertOk()->assertSee($order->kode_pesanan);
     }
 }

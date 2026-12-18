@@ -4,19 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AdminAbilities;
+use App\Support\AuthInput;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class TokenController extends Controller
 {
     // Login: menukar email dan kata sandi dengan token.
     public function store(Request $request): JsonResponse
     {
-        $data = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+        $data = $request->validate(AuthInput::login());
 
         $user = User::where('email', $data['email'])->first();
 
@@ -26,15 +27,22 @@ class TokenController extends Controller
             ], 401);
         }
 
-        $token = $user->createToken('postman', ['pesanan:baca'], now()->addHour())->plainTextToken;
+        $token = $user->createToken('postman', AdminAbilities::ALL, now()->addHour())->plainTextToken;
 
-        return response()->json(['token' => $token]);
+        return response()->json(['token' => $token])->header('Cache-Control', 'no-store')->header('Referrer-Policy', 'no-referrer');
     }
 
     // Logout: mencabut token yang dipakai pada permintaan ini.
     public function destroy(Request $request): JsonResponse
     {
-        $request->user()->currentAccessToken()->delete();
+        $token = $request->user()->currentAccessToken();
+        if ($token instanceof PersonalAccessToken) {
+            $token->delete();
+        } else {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return response()->json(['message' => 'Token dicabut.']);
     }

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AkunController extends Controller
@@ -16,11 +18,23 @@ class AkunController extends Controller
     public function updatePassword(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'current_password' => [...AuthInput::password(), 'current_password'],
+            'password' => [...AuthInput::password(), 'min:8', 'confirmed'],
+            'password_confirmation' => ['bail', 'required', 'string'],
         ]);
 
-        $request->user()->update(['password' => $data['password']]);
+        DB::transaction(function () use ($request, $data) {
+            $request->user()->update(['password' => $data['password']]);
+            $request->user()->tokens()->delete();
+            if (config('session.driver') === 'database') {
+                DB::connection(config('session.connection'))
+                    ->table(config('session.table', 'sessions'))->where('user_id', $request->user()->id)
+                    ->where('id', '!=', $request->session()->getId())->delete();
+            }
+        });
+        $request->session()->put('password_hash_web', $request->user()->getAuthPassword());
+        $request->session()->regenerate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('pesanan.index')
             ->with('status', 'Kata sandi berhasil diganti.');

@@ -10,7 +10,7 @@
     <div>
         <div class="page-eyebrow">Sales Report</div>
         <h1>Laporan Penjualan</h1>
-        <p>Kartu ringkasan menampilkan seluruh pesanan. Tabel dan PDF mengikuti filter aktif; pendapatan hanya dari pesanan lunas.</p>
+        <p>Semua ringkasan, tabel, dan PDF mengikuti filter aktif. Pendapatan hanya dari pesanan lunas.</p>
     </div>
 
     <a href="{{ route('laporan.pdf', $filters) }}"

@@ -40,7 +40,7 @@ class KategoriTiketIntegrationTest extends TestCase
         [$concert, $category] = $this->concert();
         $order = app(PesananService::class)->buat($concert, $this->payload($category));
         app(TicketInventoryService::class)->update($category, ['harga' => 300000]);
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['pesanan:batal']);
         $this->patchJson("/api/pesanan/$order->id/batal")->assertOk()->assertJsonPath('data.status', 'batal')->assertJsonPath('data.total', 400000);
         $this->patchJson("/api/pesanan/$order->id/batal")->assertStatus(409);
         $this->assertSame(10, $category->fresh()->sisa);

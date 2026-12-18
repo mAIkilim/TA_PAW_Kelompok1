@@ -45,7 +45,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
 
 // Halaman admin: wajib login
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'auth.session'])->group(function () {
     // Kategori tiket (admin)
     Route::get('/konser/{konser}/jenis-tiket', [TicketTypeController::class, 'index'])->name('jenis-tiket.index');
     Route::post('/konser/{konser}/jenis-tiket', [TicketTypeController::class, 'store'])->name('jenis-tiket.store');
@@ -97,4 +97,4 @@ Route::get('/pesanan/konfirmasi', [PublicOrderController::class, 'confirmation']
 Route::get('/cek-pesanan', [PublicOrderController::class, 'tracking'])->name('pesanan.cek');
 Route::post('/cek-pesanan', [PublicOrderController::class, 'tracking'])->middleware('throttle:order-lookup')->name('pesanan.cari');
 
-Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->middleware('auth')->name('activity-logs.index');
+Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->middleware(['auth', 'auth.session'])->name('activity-logs.index');

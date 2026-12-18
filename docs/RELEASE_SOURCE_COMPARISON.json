@@ -1,0 +1,1590 @@
+{
+  "initial": {
+    "source_head": "9823ee500be2c045aadfbb6e46184aeabe4148be",
+    "target_head": "2200171cf5c84360611aa5d381dd1405eb194b62",
+    "source_count": 207,
+    "target_count": 177,
+    "missing": [
+      ".dockerignore",
+      "TIKETWAR_PHASE5_REPORT.md",
+      "app/Http/Middleware/AdminApiAuthentication.php",
+      "app/Http/Requests/LoginRequest.php",
+      "app/Http/Requests/ReportFilterRequest.php",
+      "app/Services/SalesReport.php",
+      "app/Support/AdminAbilities.php",
+      "app/Support/AuthInput.php",
+      "config/cors.php",
+      "deploy/Dockerfile.admin",
+      "deploy/Dockerfile.customer",
+      "deploy/README.md",
+      "deploy/VALIDATION.md",
+      "deploy/apache.conf",
+      "deploy/initialize.php",
+      "deploy/nginx.conf",
+      "docs/DEMO_GUIDE.md",
+      "docs/FINAL_QA_CHECKLIST.md",
+      "docs/FINAL_RELEASE_STAGE4.md",
+      "docs/GITHUB_INTEGRATION_GUIDE.md",
+      "docs/REPOSITORY_REVIEW.md",
+      "docs/TECHNICAL_DEFENSE.md",
+      "docs/postman/TiketWar-Local.postman_environment.json",
+      "docs/postman/TiketWar.postman_collection.json",
+      "react/.env.example",
+      "tests/Feature/ApiAuthorizationTest.php",
+      "tests/Feature/AuthenticationSecurityTest.php",
+      "tests/Feature/DatabaseSafetyTest.php",
+      "tests/Feature/ExistingFlowsRegressionTest.php",
+      "tests/Feature/IntegrationSecurityTest.php",
+      "tests/Feature/MigrationUpgradeTest.php",
+      "tests/Feature/MySqlActivityConcurrencyTest.php",
+      "tests/Feature/MySqlConcurrencyTest.php",
+      "tests/Feature/ReportConsistencyTest.php",
+      "tests/Feature/RiwayatPesananTest.php",
+      "tests/Support/DatabaseSafety.php",
+      "tests/Support/EnforcedCsrf.php",
+      "tests/Support/activity-worker.php",
+      "tests/Support/booking-worker.php",
+      "tests/http-smoke.mjs",
+      "tests/run-mysql.php",
+      "tests/validate-postman.mjs"
+    ],
+    "different": [
+      ".env.example",
+      ".gitignore",
+      "README.md",
+      "app/Http/Controllers/ActivityLogController.php",
+      "app/Http/Controllers/AkunController.php",
+      "app/Http/Controllers/Api/KonserController.php",
+      "app/Http/Controllers/Api/LaporanController.php",
+      "app/Http/Controllers/Api/PesananController.php",
+      "app/Http/Controllers/Api/TokenController.php",
+      "app/Http/Controllers/AuthController.php",
+      "app/Http/Controllers/KonserController.php",
+      "app/Http/Controllers/LaporanController.php",
+      "app/Http/Controllers/PesananController.php",
+      "app/Http/Controllers/PromotorController.php",
+      "app/Http/Middleware/BookingRateLimit.php",
+      "app/Http/Requests/ActivityLogFilterRequest.php",
+      "app/Models/ActivityLog.php",
+      "app/Models/Pesanan.php",
+      "app/Models/TicketType.php",
+      "app/Providers/AppServiceProvider.php",
+      "app/Services/ActivityLogService.php",
+      "app/Services/AdminCatalogService.php",
+      "app/Services/PesananService.php",
+      "app/Services/TicketInventoryService.php",
+      "bootstrap/app.php",
+      "composer.lock",
+      "database/migrations/2026_11_25_060000_add_kode_pesanan_to_pesanans_table.php",
+      "docs/catatan-praktikum.md",
+      "phpunit.xml",
+      "react/package-lock.json",
+      "react/package.json",
+      "react/src/booking.js",
+      "react/src/styles.css",
+      "react/tests/booking.test.mjs",
+      "resources/views/laporan.blade.php",
+      "routes/api.php",
+      "routes/web.php",
+      "tests/Feature/ActivityLogTest.php",
+      "tests/Feature/ActivityMigrationTest.php",
+      "tests/Feature/BookingIdempotencyTest.php",
+      "tests/Feature/InventoryConsistencyTest.php",
+      "tests/Feature/KategoriTiketTest.php",
+      "tests/Feature/PembatasanPembelianTest.php",
+      "tests/Feature/PublicOrderTest.php",
+      "tests/TestCase.php"
+    ],
+    "target_only": [
+      "docs/INTEGRASI_FITUR_A.md",
+      "docs/INTEGRASI_FITUR_G.md",
+      "docs/INTEGRASI_FITUR_I.md",
+      "docs/INTEGRASI_FITUR_J.md",
+      "docs/INTEGRASI_UI_MIDNIGHT_VIOLET.md",
+      "docs/UI_PORT_MANIFEST.json",
+      "tests/Feature/BookingIntegrationTest.php",
+      "tests/Feature/BookingMigrationTest.php",
+      "tests/Feature/KategoriTiketIntegrationTest.php",
+      "tests/Feature/KategoriTiketMigrationTest.php",
+      "tests/Feature/MidnightVioletUiTest.php",
+      "tests/Feature/OrderCodeMigrationTest.php"
+    ]
+  },
+  "final": {
+    "source_count": 207,
+    "missing": [],
+    "normalized_equal": 142,
+    "intentional_differences": 65,
+    "target_only": [
+      "docs/FINAL_RELEASE_REPORT.md",
+      "docs/INTEGRASI_FITUR_A.md",
+      "docs/INTEGRASI_FITUR_G.md",
+      "docs/INTEGRASI_FITUR_I.md",
+      "docs/INTEGRASI_FITUR_J.md",
+      "docs/INTEGRASI_UI_MIDNIGHT_VIOLET.md",
+      "docs/RELEASE_FILES.json",
+      "docs/RELEASE_QA.md",
+      "docs/RELEASE_SOURCE_COMPARISON.json",
+      "docs/RELEASE_VALIDATION.json",
+      "docs/UI_PORT_MANIFEST.json",
+      "tests/Feature/BookingIntegrationTest.php",
+      "tests/Feature/BookingMigrationTest.php",
+      "tests/Feature/KategoriTiketIntegrationTest.php",
+      "tests/Feature/KategoriTiketMigrationTest.php",
+      "tests/Feature/MidnightVioletUiTest.php",
+      "tests/Feature/OrderCodeMigrationTest.php",
+      "tests/run-postman.php"
+    ],
+    "files": [
+      {
+        "path": ".dockerignore",
+        "status": "identical",
+        "source_sha256": "092a077181b250075fb84068e24feb344bf9a3228652552cb968e7a5fe5cde21",
+        "target_sha256": "092a077181b250075fb84068e24feb344bf9a3228652552cb968e7a5fe5cde21",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": ".editorconfig",
+        "status": "identical",
+        "source_sha256": "fe39e0ad06edea8e256e44f1fc4f319a8acfa785a7470af5cf6b9ed12dc34406",
+        "target_sha256": "fe39e0ad06edea8e256e44f1fc4f319a8acfa785a7470af5cf6b9ed12dc34406",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": ".env.example",
+        "status": "identical",
+        "source_sha256": "02d317a07525bc121dddfb0a211d45ac741e923cca91f79c6728e2f0d018d2dd",
+        "target_sha256": "02d317a07525bc121dddfb0a211d45ac741e923cca91f79c6728e2f0d018d2dd",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": ".gitattributes",
+        "status": "identical",
+        "source_sha256": "a40eb27ee0b545ca5b5542daaf99fec51f84f23b3766a6353864ef2a115bc51c",
+        "target_sha256": "a40eb27ee0b545ca5b5542daaf99fec51f84f23b3766a6353864ef2a115bc51c",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": ".gitignore",
+        "status": "identical",
+        "source_sha256": "742ad43ada1e4a7996bc4ed8fe1b52839c27a536377d959b5583017c888d0a95",
+        "target_sha256": "742ad43ada1e4a7996bc4ed8fe1b52839c27a536377d959b5583017c888d0a95",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": ".npmrc",
+        "status": "identical",
+        "source_sha256": "e968d1d336604e9986ea31306a4d9e1442f4312fca262f444384baf928d6560e",
+        "target_sha256": "e968d1d336604e9986ea31306a4d9e1442f4312fca262f444384baf928d6560e",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "README.md",
+        "status": "intentional_difference",
+        "source_sha256": "138b73663f8c459139ba2df197f1418ff5204dd233a9d52c756978bc024fc573",
+        "target_sha256": "e089964181f6b981064c344df604b0f816d7e9081ffcbd20c202d0824eb75d8c",
+        "reason": "Professional Indonesian submission README rewritten for this target and actual QA."
+      },
+      {
+        "path": "TIKETWAR_PHASE5_REPORT.md",
+        "status": "intentional_difference",
+        "source_sha256": "44b85f0c1d3b5b9c5c8ddf19b7ae34b61bf720c3cd8612db9d23f597a8fcb561",
+        "target_sha256": "8af51f0e9b18021dee794731f2fa207030e09b2229336f31f82ce8b5acd6d34c",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "app/Http/Controllers/ActivityLogController.php",
+        "status": "intentional_difference",
+        "source_sha256": "703504f4a8b6bc77476d5573055f411b29ac743eb31bb7cd3b398a505f7ad9d7",
+        "target_sha256": "62ef465a79fe8f58d883c70ded9821ecd578c9b74d9a91293d9fdb9ccf41a66d",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/AkunController.php",
+        "status": "intentional_difference",
+        "source_sha256": "09e14a897f2e8eeafaabbdc9b710d571d7422d4111f6fe979d3712b343b113a5",
+        "target_sha256": "adfeaa9d6f0432975ac1b2a92f5def5c66282009ddfb4dec5e18d36dab4f2812",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/Api/KonserController.php",
+        "status": "intentional_difference",
+        "source_sha256": "2f5207f7c24be34e6138c1df0943db441be561c5aa884bc4706efb96f5d78286",
+        "target_sha256": "7ecb62a7d81e6e80112c6e3b67446304b784ebbe3b2144ac998428d2fed7a717",
+        "reason": "Preserve prohibited direct stock input and eager loaded ticket categories; integrate source city validation; Pint."
+      },
+      {
+        "path": "app/Http/Controllers/Api/LaporanController.php",
+        "status": "intentional_difference",
+        "source_sha256": "dba19b75a3fd9b89e708541bdb8639d6055faa7afc09b8eea00c32e66fe90b00",
+        "target_sha256": "5d831b15ef1bfc1348398480a4ede8792ac0cfc9189301e8b4460b8f7e2a97b3",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/Api/PesananController.php",
+        "status": "intentional_difference",
+        "source_sha256": "15f1cf3825d3e247266e35621ee81215b7f1676c472cbf23614152505f0bacbd",
+        "target_sha256": "7a3d3794c4f5366c240aed0b641467d1fd1fa64ef3c09d6a9a04a08de6ef4660",
+        "reason": "Preserve loading concert and category on status response; source booking snapshot/security behavior retained; variable/format differences."
+      },
+      {
+        "path": "app/Http/Controllers/Api/TokenController.php",
+        "status": "intentional_difference",
+        "source_sha256": "497164bc5f175ac9afac57c24051771b58c227d2094301106847ff10a0feac3d",
+        "target_sha256": "84ca3db6990bd51e295eef0c80e19e366599946039e38cb8b91776a53e3c582f",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/AuthController.php",
+        "status": "intentional_difference",
+        "source_sha256": "e6bb323f5b89383fcf715ad8a24dd257e195c34b798a54bdcc3be7e9085b9d84",
+        "target_sha256": "26d8ac5a3291c5cb3867818fbaeee20ac7d619b055f2182100e85da791e56f0f",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/Controller.php",
+        "status": "identical",
+        "source_sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+        "target_sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Controllers/KonserController.php",
+        "status": "intentional_difference",
+        "source_sha256": "aef0c406da93819f23258961407cdba7743a05fe835afa06fc6da994263b6fbc",
+        "target_sha256": "dafbab38178a0785866214f6d6d412c8e33fe70c448088088a7d3d12e7409994",
+        "reason": "Preserve prohibited direct stock input/category eager loading; add defensive city validation and source services; Pint."
+      },
+      {
+        "path": "app/Http/Controllers/LaporanController.php",
+        "status": "line_endings_only",
+        "source_sha256": "5e2f122daecc9511aaaf169cf1d0d9281d761879f8e5350f801b18587273b1c3",
+        "target_sha256": "fb92fe208db3ae353fa231d2055e1f0203859776502c68915929bf8ee7950f39",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "app/Http/Controllers/PesananController.php",
+        "status": "intentional_difference",
+        "source_sha256": "68af2a15e455543d9d9d90981541ecc6f71c779c42273c6dc2623d2e55d90f26",
+        "target_sha256": "c96b8e758c539a9ccb8a69686783fb8ff492fc13cceb77f719b86c9812a8c2b2",
+        "reason": "Preserve target variables/service calls and load relations; integrate source alphabetical category ordering in collection."
+      },
+      {
+        "path": "app/Http/Controllers/PromotorController.php",
+        "status": "intentional_difference",
+        "source_sha256": "6f21c2f21b3439c397c0d6cb9dc2e4ea6e0c04c7fd42067504c7da739a23dca9",
+        "target_sha256": "233856bdfbe4cdbe644cc187dbee1bd36b2f9d051306d292eb767ce9546e2a4d",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Controllers/PublicOrderController.php",
+        "status": "identical",
+        "source_sha256": "e0ee6b26d5de1f488a409f662be47f40fd5d00398cf6f9e0ccf2ff5d4d0d5205",
+        "target_sha256": "e0ee6b26d5de1f488a409f662be47f40fd5d00398cf6f9e0ccf2ff5d4d0d5205",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Controllers/TicketTypeController.php",
+        "status": "identical",
+        "source_sha256": "9502670c2aaa535ded22f98bed98a47a372f95192f33cc1734fb1fc23f8e50c4",
+        "target_sha256": "9502670c2aaa535ded22f98bed98a47a372f95192f33cc1734fb1fc23f8e50c4",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Middleware/AdminApiAuthentication.php",
+        "status": "identical",
+        "source_sha256": "cd10e07ae53c39a974c80d8b8e4185862dce6012366a8efcb65e11a1a153ecaa",
+        "target_sha256": "cd10e07ae53c39a974c80d8b8e4185862dce6012366a8efcb65e11a1a153ecaa",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Middleware/BookingRateLimit.php",
+        "status": "intentional_difference",
+        "source_sha256": "b5a7acc5d608948715b00ad1e07e62d9c5cfae625de086f591805f4b82fc6c13",
+        "target_sha256": "cd712458472927173ee157c586d6cd8aa8fe5a085f03b1bf79dc08d7c41246a4",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Requests/ActivityLogFilterRequest.php",
+        "status": "intentional_difference",
+        "source_sha256": "4386bb4076ae33f878cd4ed8a9ea4dae45acf20fab340ba16c7a8da0c6f7ab4a",
+        "target_sha256": "bcae29898de187d7fa695c9ca08ea5c975382a283e08ab81372e617f293fcbdc",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Requests/LoginRequest.php",
+        "status": "identical",
+        "source_sha256": "85635eb58cd3dc3f279767812183edae6dca5fa2d65d2ed36853e35fd0d73596",
+        "target_sha256": "85635eb58cd3dc3f279767812183edae6dca5fa2d65d2ed36853e35fd0d73596",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Requests/PesananRequest.php",
+        "status": "identical",
+        "source_sha256": "76f38b543db5b47f3cb16923d57d5ad41af7d1b8512bd3c2a6b1d7552cd01974",
+        "target_sha256": "76f38b543db5b47f3cb16923d57d5ad41af7d1b8512bd3c2a6b1d7552cd01974",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Requests/ReportFilterRequest.php",
+        "status": "intentional_difference",
+        "source_sha256": "f81444221fa8eeee69c89d797687e10abd5d2701374e8e10fe1cd86999401a7d",
+        "target_sha256": "a0c7c41c39ab1f2784ef52ab81126ca64f16b319529d49a1f108aae1e41eb4c2",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Http/Resources/KonserResource.php",
+        "status": "identical",
+        "source_sha256": "2b3dee088f2b66a4d0ee4572d2cadcb3a3fc79fd22c0fa69a0c5ca72cef5eb5d",
+        "target_sha256": "2b3dee088f2b66a4d0ee4572d2cadcb3a3fc79fd22c0fa69a0c5ca72cef5eb5d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Resources/PesananResource.php",
+        "status": "identical",
+        "source_sha256": "ea297a6e873cbbc37568a834f97809276cd8eb93e4933dccc263f9906e90b100",
+        "target_sha256": "ea297a6e873cbbc37568a834f97809276cd8eb93e4933dccc263f9906e90b100",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Http/Resources/PublicPesananResource.php",
+        "status": "identical",
+        "source_sha256": "d1e59698c3bd78f832ef4cad60719956b138cdc80263cf94ec831d7ada0fddf6",
+        "target_sha256": "d1e59698c3bd78f832ef4cad60719956b138cdc80263cf94ec831d7ada0fddf6",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Models/ActivityLog.php",
+        "status": "intentional_difference",
+        "source_sha256": "df3dacb335edad6daff84e7d47b1beba0ea81afa0fd598f3b660241cbfec8292",
+        "target_sha256": "9f61ef0cfd3946f4fb4a328c7bea5222b4d1163c7ee984e92874ab1fcb92fd12",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Models/Konser.php",
+        "status": "identical",
+        "source_sha256": "360f59881e4812f8f48fc2724b837f94f0757048383aa11634d78ce99b1dd76d",
+        "target_sha256": "360f59881e4812f8f48fc2724b837f94f0757048383aa11634d78ce99b1dd76d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Models/Pesanan.php",
+        "status": "intentional_difference",
+        "source_sha256": "1e5853239616593185dc09bcc87dc1e7e0ec5e5af57d1a97e929cef7d9e4a53f",
+        "target_sha256": "468cdaba4af23bdddfe645fab5ce9d67d054ae23043049e031182dd357154b39",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Models/Promotor.php",
+        "status": "identical",
+        "source_sha256": "ded42ba40d64bc5ed6b124338a3f69aa36d9b2bd33a1ac9003136fb3d99adeba",
+        "target_sha256": "ded42ba40d64bc5ed6b124338a3f69aa36d9b2bd33a1ac9003136fb3d99adeba",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Models/TicketType.php",
+        "status": "intentional_difference",
+        "source_sha256": "a68706018a038376f0362937e94dfc9de8400adcef349f3dd47872453ae14015",
+        "target_sha256": "4faf681ca4e04f6b5932813fd2c478bd5efa538cac016a503af18e828238f376",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Models/User.php",
+        "status": "identical",
+        "source_sha256": "d323459741136a6308c95897b6f95d39d038fd4445cbadb3306b7ffb2e1d30ed",
+        "target_sha256": "d323459741136a6308c95897b6f95d39d038fd4445cbadb3306b7ffb2e1d30ed",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Providers/AppServiceProvider.php",
+        "status": "intentional_difference",
+        "source_sha256": "17bca1c6b6d37b4e5bdd089ab1e4f70c2e01d861be33400b2a573660c16cf2b4",
+        "target_sha256": "faf899447202525db1f72a20b3a51b2c6d6a0bb5d7c8bf66a6d846d4c271769b",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Services/ActivityLogService.php",
+        "status": "intentional_difference",
+        "source_sha256": "4e15e9bb2b09429697c61cf49fa3585154b97b882e30db06ae55daf13c1a1efb",
+        "target_sha256": "48a72cc76d1421f1bcd4514894aa2c52c0508466281a938a8b774f8e1d7459b8",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Services/AdminCatalogService.php",
+        "status": "intentional_difference",
+        "source_sha256": "1817876baad01c2f7b34f49d8851e3eeff66126fef6eb8221e9f3721f88873f6",
+        "target_sha256": "3d3c1eebf3e0254ea2747a973fdd5899fb7e32c679f3cfc36061e03c301bcafb",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Services/PesananService.php",
+        "status": "intentional_difference",
+        "source_sha256": "c7e57cbd31ba529efbba03a4ada3aca9465afd8f2673dc5bff417b4811679953",
+        "target_sha256": "68233847e178d1c7c26fa4278b2382c9214b4e81d34fcdd0eedae333673a2a24",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Services/SalesReport.php",
+        "status": "identical",
+        "source_sha256": "73aec4fca8064d6885552409de1f212e1368a1d1756b47899e79152aa6c746bf",
+        "target_sha256": "73aec4fca8064d6885552409de1f212e1368a1d1756b47899e79152aa6c746bf",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Services/TicketInventoryService.php",
+        "status": "intentional_difference",
+        "source_sha256": "778abda9987075fcf9e50d2b834af42b44a9d5a2eed37af495fd9a2c89101dda",
+        "target_sha256": "10f047fafdfbf21ecdc666f63104745d480af8a2ffdc5f14322cf9d5a9b0d283",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "app/Support/AdminAbilities.php",
+        "status": "identical",
+        "source_sha256": "3510c3dfa9763bd886e582350f6037dc3e18667395cf493f69b2c10b442be3f4",
+        "target_sha256": "3510c3dfa9763bd886e582350f6037dc3e18667395cf493f69b2c10b442be3f4",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Support/AuthInput.php",
+        "status": "identical",
+        "source_sha256": "0a1558e1f847eecec462100535d74de28e1ad92472fa3905f95979ed99064f7f",
+        "target_sha256": "0a1558e1f847eecec462100535d74de28e1ad92472fa3905f95979ed99064f7f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "app/Support/BookingAction.php",
+        "status": "identical",
+        "source_sha256": "2fa7c42b05a2b8f8ab358dbc9dce6aedaca33a6b0ed1ff4a796d79f3718a5ff1",
+        "target_sha256": "2fa7c42b05a2b8f8ab358dbc9dce6aedaca33a6b0ed1ff4a796d79f3718a5ff1",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "artisan",
+        "status": "identical",
+        "source_sha256": "f91a517c0c5d3a904c3f390933964a5e08ec1fc68146882730daac4aca4ffcec",
+        "target_sha256": "f91a517c0c5d3a904c3f390933964a5e08ec1fc68146882730daac4aca4ffcec",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "bootstrap/app.php",
+        "status": "intentional_difference",
+        "source_sha256": "02335583a65a8eeca1c001791f8152b85cc4e899fc23e35cf3b3ea72c3e847fa",
+        "target_sha256": "be05dc4b6a074c71d8f1be522db76358826fcfc01a4863e8d7ffaee7d0bd7f43",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "bootstrap/cache/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "bootstrap/providers.php",
+        "status": "identical",
+        "source_sha256": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943",
+        "target_sha256": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "composer.json",
+        "status": "identical",
+        "source_sha256": "90c82c049e9b7657075a829d96b1ebfd41da5c3b18879003570bb898465b00e2",
+        "target_sha256": "90c82c049e9b7657075a829d96b1ebfd41da5c3b18879003570bb898465b00e2",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "composer.lock",
+        "status": "identical",
+        "source_sha256": "4feb83f185d7bac79c70aabce00be03aa8a20a473144802c51d59a5ebcd25d36",
+        "target_sha256": "4feb83f185d7bac79c70aabce00be03aa8a20a473144802c51d59a5ebcd25d36",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/admin.php",
+        "status": "identical",
+        "source_sha256": "e8c2ff72091b5fc6c42719bb5bdc8779dc0eb5d8f1f31e18ec5eecb74a80c958",
+        "target_sha256": "e8c2ff72091b5fc6c42719bb5bdc8779dc0eb5d8f1f31e18ec5eecb74a80c958",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/app.php",
+        "status": "identical",
+        "source_sha256": "b4b25e15efa76846a7f2e19fd1044fec4945e4e928c4098126a2b0042b034383",
+        "target_sha256": "b4b25e15efa76846a7f2e19fd1044fec4945e4e928c4098126a2b0042b034383",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/auth.php",
+        "status": "identical",
+        "source_sha256": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f",
+        "target_sha256": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/cache.php",
+        "status": "identical",
+        "source_sha256": "5030cdf171704e58b96f2cf17f1c6d5921b27d5c63c2cefb730eeb2da49a8240",
+        "target_sha256": "5030cdf171704e58b96f2cf17f1c6d5921b27d5c63c2cefb730eeb2da49a8240",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/cors.php",
+        "status": "line_endings_only",
+        "source_sha256": "7c85fa6c68d5cba3eb14cb0f52a983386753aa7f3a6543616bb29d456ae0db33",
+        "target_sha256": "aa3e32af010b8b59fc74ba12d08500ee9c3b45f105a8030da2d3212a693d116a",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "config/database.php",
+        "status": "identical",
+        "source_sha256": "02cd62f589b43d33f9ceac740705dac1dec9740eb2bb9e6e202d4b66a15244cf",
+        "target_sha256": "02cd62f589b43d33f9ceac740705dac1dec9740eb2bb9e6e202d4b66a15244cf",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/filesystems.php",
+        "status": "identical",
+        "source_sha256": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635",
+        "target_sha256": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/logging.php",
+        "status": "identical",
+        "source_sha256": "beb1ffd0db910f6f0b4f75214c3d5aa385d692733ece8a450f4c169d2c99ce38",
+        "target_sha256": "beb1ffd0db910f6f0b4f75214c3d5aa385d692733ece8a450f4c169d2c99ce38",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/mail.php",
+        "status": "identical",
+        "source_sha256": "c43ff49a31c5f32ce21eb7159f2a4b3cd2f4074eaed5838d265646dbfedd3474",
+        "target_sha256": "c43ff49a31c5f32ce21eb7159f2a4b3cd2f4074eaed5838d265646dbfedd3474",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/queue.php",
+        "status": "identical",
+        "source_sha256": "6101774da7c8b79af46d0028f2b8b31a484c3f7eda10b76e5b27b6093ad364a4",
+        "target_sha256": "6101774da7c8b79af46d0028f2b8b31a484c3f7eda10b76e5b27b6093ad364a4",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/sanctum.php",
+        "status": "identical",
+        "source_sha256": "f8ae35944312702e9004765c753e16ec8b0cb0a7bcc3f379efa250bfd7a53753",
+        "target_sha256": "f8ae35944312702e9004765c753e16ec8b0cb0a7bcc3f379efa250bfd7a53753",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/services.php",
+        "status": "identical",
+        "source_sha256": "b7ee786ea1adbc92db9f229f479431c94503527c47051da3862eb0e4d7db70aa",
+        "target_sha256": "b7ee786ea1adbc92db9f229f479431c94503527c47051da3862eb0e4d7db70aa",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/session.php",
+        "status": "identical",
+        "source_sha256": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+        "target_sha256": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "config/tiketwar.php",
+        "status": "line_endings_only",
+        "source_sha256": "2e8e1d783986cf3c2569e4634ca6557dc8aad99a682f1484a94b39d0f525c482",
+        "target_sha256": "8f315e1245202a6ac34b4bb61e348b93fedd4cdbeeee5f32584b5b551e43d219",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "database/.gitignore",
+        "status": "identical",
+        "source_sha256": "e758642d95e83e907e010b6e46b07b3f953c7cef11fe5ebefc2a77b9d7b4d5f7",
+        "target_sha256": "e758642d95e83e907e010b6e46b07b3f953c7cef11fe5ebefc2a77b9d7b4d5f7",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/factories/UserFactory.php",
+        "status": "identical",
+        "source_sha256": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526",
+        "target_sha256": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+        "status": "identical",
+        "source_sha256": "10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f",
+        "target_sha256": "10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+        "status": "identical",
+        "source_sha256": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77",
+        "target_sha256": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+        "status": "identical",
+        "source_sha256": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746",
+        "target_sha256": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_05_070705_create_promotors_table.php",
+        "status": "identical",
+        "source_sha256": "58189bed826e69c0259ac494738a346e006261779f7d89598a40fdd048c5f6e3",
+        "target_sha256": "58189bed826e69c0259ac494738a346e006261779f7d89598a40fdd048c5f6e3",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_05_070724_create_konsers_table.php",
+        "status": "identical",
+        "source_sha256": "1d3e18a896a650dfc977f8f65a7d878aefe384fd3be174a844c5243503dcaa71",
+        "target_sha256": "1d3e18a896a650dfc977f8f65a7d878aefe384fd3be174a844c5243503dcaa71",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_05_082852_add_deskripsi_to_konsers_table.php",
+        "status": "identical",
+        "source_sha256": "3f0d70bda3533ee57ac4fb36cc3d2de3e6936a44f4ae79bd567f0c926adc3dea",
+        "target_sha256": "3f0d70bda3533ee57ac4fb36cc3d2de3e6936a44f4ae79bd567f0c926adc3dea",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_12_070353_create_pesanans_table.php",
+        "status": "identical",
+        "source_sha256": "677b34e4ef5b3f4058f9e1d290270ef54bead4e8cc2acd1668191dd3ac56f584",
+        "target_sha256": "677b34e4ef5b3f4058f9e1d290270ef54bead4e8cc2acd1668191dd3ac56f584",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_22_054537_create_personal_access_tokens_table.php",
+        "status": "identical",
+        "source_sha256": "c81ecde85ea5072188c468dcaf79776728b6eb8f684d63fc0d88a4908484ca75",
+        "target_sha256": "c81ecde85ea5072188c468dcaf79776728b6eb8f684d63fc0d88a4908484ca75",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_25_050000_create_ticket_types_table.php",
+        "status": "identical",
+        "source_sha256": "1d79f5505527c088186c78705f110055fbf7124f71ea2540beed3bce5f04b468",
+        "target_sha256": "1d79f5505527c088186c78705f110055fbf7124f71ea2540beed3bce5f04b468",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_25_050100_add_ticket_type_id_to_pesanans_table.php",
+        "status": "identical",
+        "source_sha256": "2ab0f14b5410fbdeeb5c04ae606256cfacff3a008b0700039c7ad8c29c84bd57",
+        "target_sha256": "2ab0f14b5410fbdeeb5c04ae606256cfacff3a008b0700039c7ad8c29c84bd57",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_11_25_060000_add_kode_pesanan_to_pesanans_table.php",
+        "status": "intentional_difference",
+        "source_sha256": "2b1405242509ab6342aef64112afce4ed49dd0a2f74db6ce3f6d184d876429ad",
+        "target_sha256": "f3e087badbc9ea02171d586283d8f817deb40e1ea54727e8a80d87b1630cbb99",
+        "reason": "Existing target dropUnique before dropColumn retained for SQLite rollback compatibility. No historical migration edited in this release."
+      },
+      {
+        "path": "database/migrations/2026_12_14_000001_add_booking_idempotency_to_pesanans_table.php",
+        "status": "identical",
+        "source_sha256": "278e1d84325fe1375231e63631f2115ea5ef5ec3d975ddf0fb7edfaac24e8031",
+        "target_sha256": "278e1d84325fe1375231e63631f2115ea5ef5ec3d975ddf0fb7edfaac24e8031",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_12_14_000002_restrict_order_ticket_category_deletion.php",
+        "status": "identical",
+        "source_sha256": "a1615424de5e5c00139e7a32ef7c99cc1ef85681b3af07bb4d81d1d3076d77bd",
+        "target_sha256": "a1615424de5e5c00139e7a32ef7c99cc1ef85681b3af07bb4d81d1d3076d77bd",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/migrations/2026_12_14_000003_create_activity_logs_table.php",
+        "status": "identical",
+        "source_sha256": "7f646b63d9e8b050823a5a3c1f0d1ec39fdf3b8c61beed900f886ed6d87cafa1",
+        "target_sha256": "7f646b63d9e8b050823a5a3c1f0d1ec39fdf3b8c61beed900f886ed6d87cafa1",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/seeders/AdminSeeder.php",
+        "status": "identical",
+        "source_sha256": "672352061b9866fc274e42172639fe26a7823b8859a15ae23916765e24935923",
+        "target_sha256": "672352061b9866fc274e42172639fe26a7823b8859a15ae23916765e24935923",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/seeders/DatabaseSeeder.php",
+        "status": "identical",
+        "source_sha256": "3025f5080a717e0fd1972e5217a61005553921ceedf18e8149db7910449b7465",
+        "target_sha256": "3025f5080a717e0fd1972e5217a61005553921ceedf18e8149db7910449b7465",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "database/seeders/PesananSeeder.php",
+        "status": "identical",
+        "source_sha256": "8c04583c0c0d8ef4285930122867b0866b5c199a2692890bc96ee97ad5250508",
+        "target_sha256": "8c04583c0c0d8ef4285930122867b0866b5c199a2692890bc96ee97ad5250508",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "deploy/Dockerfile.admin",
+        "status": "identical",
+        "source_sha256": "b9e360d77016c43c7c0d50b3bdd06741976e8613231a8c4b20ed3a72bb1a27b0",
+        "target_sha256": "b9e360d77016c43c7c0d50b3bdd06741976e8613231a8c4b20ed3a72bb1a27b0",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "deploy/Dockerfile.customer",
+        "status": "identical",
+        "source_sha256": "fe73e6d2113ed74a787cb4aec0305b968e0e28da33c1960b1dd156210e8eee36",
+        "target_sha256": "fe73e6d2113ed74a787cb4aec0305b968e0e28da33c1960b1dd156210e8eee36",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "deploy/README.md",
+        "status": "identical",
+        "source_sha256": "2d87aafc2a0dcc69161572cfddcb9bf6b1d87c2091ce63091df466e758f87526",
+        "target_sha256": "2d87aafc2a0dcc69161572cfddcb9bf6b1d87c2091ce63091df466e758f87526",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "deploy/VALIDATION.md",
+        "status": "intentional_difference",
+        "source_sha256": "2114bb9de3db4f5e8aae9356002d7cd79247c68a8dbb7b51f59a3e0907d05f9b",
+        "target_sha256": "9ea546cbb1dcf668fbffadbdd7a854f20628bf2bdff1933c9d06d4aaa4e5aada",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "deploy/apache.conf",
+        "status": "identical",
+        "source_sha256": "633fc9681c3cd431de634b5dc8a23f4a1fdc394cf78692167b2785489ade55d9",
+        "target_sha256": "633fc9681c3cd431de634b5dc8a23f4a1fdc394cf78692167b2785489ade55d9",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "deploy/initialize.php",
+        "status": "intentional_difference",
+        "source_sha256": "1fed058550b1c9d7f2bc7359bd2ff27fdcabf40378a21601c8016bb0ba7387d2",
+        "target_sha256": "884cc6e990f982f2dbfc467880f31c6151be4063f0abfdd84ed111edbe5d3c2d",
+        "reason": "Pint formatting, import/FQCN style, or equivalent target code organization retained; source release behavior integrated."
+      },
+      {
+        "path": "deploy/nginx.conf",
+        "status": "identical",
+        "source_sha256": "4ef70cd0288f1f5801184efb7064bf444bb0015a678361363b5faf3e02aa01d3",
+        "target_sha256": "4ef70cd0288f1f5801184efb7064bf444bb0015a678361363b5faf3e02aa01d3",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "docs/DEMO_GUIDE.md",
+        "status": "intentional_difference",
+        "source_sha256": "b59a5717096eacc4279d5528541d4d2fefe7292f08a393462fc0157d76a7b9bb",
+        "target_sha256": "42b3a93c947267b3fe4deafd63a691fdc5ea32e3a3709db7d8a83372373568c0",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/FINAL_QA_CHECKLIST.md",
+        "status": "intentional_difference",
+        "source_sha256": "a8236b1459d74285067785bbe97c43adae40425bb2a441841528ab911715e881",
+        "target_sha256": "12cef80e080705ddc9e9e37c2ebdcd2e56dac910771ceb95d007e3cf75093e6b",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/FINAL_RELEASE_STAGE4.md",
+        "status": "intentional_difference",
+        "source_sha256": "163e39c4be11230ec46d2fe0a862bc595322d2cbff215088406e6bc0335004b2",
+        "target_sha256": "a6ac65159095ecc0513345559e7df9bd36cf27b965f9fa02acd58e2dd8b6e731",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/GITHUB_INTEGRATION_GUIDE.md",
+        "status": "intentional_difference",
+        "source_sha256": "591fdf6eb4a1fc8f265ce7c5eb8bfc769d6381c8e39e01e7895c39d21d25c7a5",
+        "target_sha256": "44cf0adc87006dbe6f3a716b118faa18d6ab5adba97bbd3a997a4c1c85161ed3",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/REPOSITORY_REVIEW.md",
+        "status": "intentional_difference",
+        "source_sha256": "712ebe835b3b6d72ae20cc38bb40aacde788a4ca67014a57f543cda53415200b",
+        "target_sha256": "d6322030d9e23d86058039be09bd58e6942ebaed40baebaa8d843e9bb44a39ed",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/TECHNICAL_DEFENSE.md",
+        "status": "intentional_difference",
+        "source_sha256": "0735157ed04d332bc354b69128a5988f9efb69d8b5469f590f21e879dc2d7979",
+        "target_sha256": "ba1ab73261eaf2da39325255d7b92b0d0aa4c22c126868d1c48754ce62fca108",
+        "reason": "Imported source historical documentation with provenance banner and link to actual target release report."
+      },
+      {
+        "path": "docs/catatan-praktikum.md",
+        "status": "intentional_difference",
+        "source_sha256": "a77b123e58656ecdd30dcd68a1b2b6f3ee1eb7649fadad74ac657ec96cab88ce",
+        "target_sha256": "d4383fbbc8a6dc10706e2a32eb3d7c18d61d76fc56928032d0e4b0ae497056c5",
+        "reason": "Preserve target historical practicum/attribution notes."
+      },
+      {
+        "path": "docs/postman/TiketWar-Local.postman_environment.json",
+        "status": "intentional_difference",
+        "source_sha256": "8dff70a91a786169aff80b28547de88c5f193937f693fb5e48097e47e42cf01b",
+        "target_sha256": "5f40419c903be1d797a8d7e8caea5512fc9687332a8396ec5656ded34db2d850",
+        "reason": "Isolated QA port 18081 instead of occupied source port 8001; all secret defaults remain blank."
+      },
+      {
+        "path": "docs/postman/TiketWar.postman_collection.json",
+        "status": "intentional_difference",
+        "source_sha256": "c34de13d33d1ebc63d0af80e1cbf7dfaceab6610ce02da4db27cddece4317be1",
+        "target_sha256": "a3d66822e847a5c5fbb902139de4c7b494ac39918723c1178b8137e96f0c3e7c",
+        "reason": "Collection safety guard changed to isolated port 18081; all 33 requests/assertions retained."
+      },
+      {
+        "path": "package.json",
+        "status": "identical",
+        "source_sha256": "023d511d768e05b69e8127e18ae0e3d4a2e91702e8dd82917c655e53e5908de5",
+        "target_sha256": "023d511d768e05b69e8127e18ae0e3d4a2e91702e8dd82917c655e53e5908de5",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "phpunit.xml",
+        "status": "intentional_difference",
+        "source_sha256": "315637f482f74bc5edf526ea7ae9e56f382fb5197c20ba479e6bd19b57610b11",
+        "target_sha256": "02b30d8403a60950ee745078fbbd5066d7be077f3fa261732094f44da621844d",
+        "reason": "Add explicit synthetic testing APP_KEY; preserve source fail-closed DB guard and optional guarded MariaDB override."
+      },
+      {
+        "path": "public/.htaccess",
+        "status": "identical",
+        "source_sha256": "b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923",
+        "target_sha256": "b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "public/css/discovery.css",
+        "status": "line_endings_only",
+        "source_sha256": "7eb5c36d6f872ca5ffdd2cb51e1699a3e9eee188c7d50ae12b94195a6e3f6e4d",
+        "target_sha256": "bc4326950798f07cf241c4dfe83d81b9ed1caeec6929baf4a4facfebce0fd17f",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "public/css/style.css",
+        "status": "line_endings_only",
+        "source_sha256": "5fecac112b3f231621ebfa3922e5b8e10c507f0c1a49d37f2a8fb991031afe27",
+        "target_sha256": "083b936abd034b91da3a9fffc6648282aaaf4b21196de1741690d067087b6895",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "public/favicon.ico",
+        "status": "identical",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "public/images/banner.jpg",
+        "status": "identical",
+        "source_sha256": "cbb1935460f7168ed13a5375f7bbb4eb4d36939c2ade7c31c137666ceea02a47",
+        "target_sha256": "cbb1935460f7168ed13a5375f7bbb4eb4d36939c2ade7c31c137666ceea02a47",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "public/images/venue.svg",
+        "status": "line_endings_only",
+        "source_sha256": "1861fdee80910545c306a39fb88ce84fd9c9185b2d59e92788d94156ff32d44e",
+        "target_sha256": "fbcb671f55e7ad53e5272b78e1723f6f08df8e3a9c429f9092b305f9d62f46d7",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "public/index.php",
+        "status": "identical",
+        "source_sha256": "eba77cba39695b6bd091fe5211d481f7ebb2ce2d8d26230b5a609465d0a4aff9",
+        "target_sha256": "eba77cba39695b6bd091fe5211d481f7ebb2ce2d8d26230b5a609465d0a4aff9",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "public/js/discovery.js",
+        "status": "line_endings_only",
+        "source_sha256": "197c90dcee631d04074228f54ee3e6b677c50b41da52fcdda362e79316cfd7ca",
+        "target_sha256": "507a8754c80e46588eef4cfe8369711ae687a12e29e4441ad67312740162f56e",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "public/robots.txt",
+        "status": "identical",
+        "source_sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+        "target_sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/.env.example",
+        "status": "identical",
+        "source_sha256": "37ca8af8942eea4b07e903cc5b95ba3b4e837edc621d2d28baf633e82d4b2aac",
+        "target_sha256": "37ca8af8942eea4b07e903cc5b95ba3b4e837edc621d2d28baf633e82d4b2aac",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/index.html",
+        "status": "identical",
+        "source_sha256": "b8163f3c48c82c2cfade3de95e1889d7c65666d825068cd252322df376be2119",
+        "target_sha256": "b8163f3c48c82c2cfade3de95e1889d7c65666d825068cd252322df376be2119",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/package-lock.json",
+        "status": "identical",
+        "source_sha256": "fe5bdeafac0e3821d5b6e42d8f1818046971147f882be9a03f98e57633356733",
+        "target_sha256": "fe5bdeafac0e3821d5b6e42d8f1818046971147f882be9a03f98e57633356733",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/package.json",
+        "status": "intentional_difference",
+        "source_sha256": "d53e789aab5c4dd66bda77b85be294ac866fb1aaa4eec3c9d1cfa41016663feb",
+        "target_sha256": "c6bf8a378d49f28f5a1ed0c80619faed13155570644477326c24b4479ce4213a",
+        "reason": "Script ordering only; scripts and dependency constraints match source."
+      },
+      {
+        "path": "react/src/App.jsx",
+        "status": "line_endings_only",
+        "source_sha256": "674acda78e901ce6ab0116d9a85f805d64f666b468d81b29e9c446d5ed4d75c2",
+        "target_sha256": "1823a3a02f33cf4a6c1fdc9a9b036c0e2aade242d3f71f3d2d37d8172c6b6760",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/api.js",
+        "status": "identical",
+        "source_sha256": "f36962fbb354a25c1db7639f13b2166cc3bdf29008ef7aa273c0eb012250b4f0",
+        "target_sha256": "f36962fbb354a25c1db7639f13b2166cc3bdf29008ef7aa273c0eb012250b4f0",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/src/booking.js",
+        "status": "intentional_difference",
+        "source_sha256": "a14f5670b10152f9b659f5f2a80fed1554ec87c74d55743c8ba41593cd7401c2",
+        "target_sha256": "deeda8702c68d5ae6bbe508e568d4c24d213d77a3c8ad6e1c792cf71962625de",
+        "reason": "Preserve target handling of a throwing sessionStorage getter; privacy and idempotency contract unchanged."
+      },
+      {
+        "path": "react/src/components/Icon.jsx",
+        "status": "identical",
+        "source_sha256": "f836697755780a3b8442e3dde3fb13d24d08fa73a5a5f5605e271c9139eb390d",
+        "target_sha256": "f836697755780a3b8442e3dde3fb13d24d08fa73a5a5f5605e271c9139eb390d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/src/config.mjs",
+        "status": "line_endings_only",
+        "source_sha256": "c4857b323827b40aa770192eed159d2e8b71102b8c610eb329225cb3a9090f4b",
+        "target_sha256": "6d34dd257ce951e8a82063fc4d93a3fd363d27d77024486b74da8c7338f8cb69",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/context/DiscoveryContext.jsx",
+        "status": "line_endings_only",
+        "source_sha256": "3e97bf87058cd9ea189ca72a022822b5519cf895bd2125b222341ac6d952e375",
+        "target_sha256": "4cc4d0e9164cb94efeda6530e4571dcf19bbd32cdb0ac3e97693fe3805507bc4",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/main.jsx",
+        "status": "line_endings_only",
+        "source_sha256": "f23ab0c6bbe61c56bb05e35593df97e5cd585f1a9c14514b6e2f2d24955553ba",
+        "target_sha256": "116486b4b235bfc18071795b843022c95dd792e86ce26abb588ef66a9723ab47",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/pages/CekPesanan.jsx",
+        "status": "identical",
+        "source_sha256": "38de9fbdcc05e72fed344aa2615695aa2d45cdc322af265825b6917b81f37440",
+        "target_sha256": "38de9fbdcc05e72fed344aa2615695aa2d45cdc322af265825b6917b81f37440",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/src/pages/DaftarKonser.jsx",
+        "status": "line_endings_only",
+        "source_sha256": "030c47553ff2d28f17b2bccd4a5ebefb9710bd9564013be716756418c99e9899",
+        "target_sha256": "84befa7e584a2a4eae18440fc5ca6c9035cc2a3716ff9450864a3490a121bc9e",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/pages/DetailKonser.jsx",
+        "status": "line_endings_only",
+        "source_sha256": "5c24b402df2b08e5a21c9e5666f8eab14a08e1c2f2451f29b97cf04d00dcfd06",
+        "target_sha256": "ed60d22d5a566c027248cf8b64d793b520c2b9750be6226ac93057ccef23ad7c",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "react/src/styles.css",
+        "status": "intentional_difference",
+        "source_sha256": "abd0fd432648c42fdab1896a2e370f28d42b1204fca407db82be6ba91ce19cd5",
+        "target_sha256": "9eceb7f61f7c3cededb7b342c6430a3480c588f5dfa6b0fa049a23c4a96821bf",
+        "reason": "Only trailing EOF whitespace normalization; same Midnight Violet design."
+      },
+      {
+        "path": "react/tests/booking.test.mjs",
+        "status": "intentional_difference",
+        "source_sha256": "2e2949b8ad9a2387ac18fea5419ead380bc95f820a7baa788bb1ffe52c9d8369",
+        "target_sha256": "8755f87c9c791cc61071225e4f79ed764f6c6b72778e3b99e931c6940e0f9fca",
+        "reason": "Preserve two additional storage denial/corruption/quota regression tests."
+      },
+      {
+        "path": "react/tests/config.test.mjs",
+        "status": "identical",
+        "source_sha256": "a3bb6fedece41a36f5e1eeb5abf0c8d1e2adde72f960636bcfa08a3d8d33e560",
+        "target_sha256": "a3bb6fedece41a36f5e1eeb5abf0c8d1e2adde72f960636bcfa08a3d8d33e560",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "react/vite.config.js",
+        "status": "line_endings_only",
+        "source_sha256": "9d8befc97da79e9bc7a813af106f79ad38ea91f43500cc9f52d6355b23042f42",
+        "target_sha256": "2654c0e912cb3bf538d9d1b2c44c8ec7dc03d3de3030075f7329f5cceadde05f",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/css/app.css",
+        "status": "identical",
+        "source_sha256": "02db84e827e06d8349293e9797eb8d81465e109e91976775964c4bf873b6fab5",
+        "target_sha256": "02db84e827e06d8349293e9797eb8d81465e109e91976775964c4bf873b6fab5",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/js/app.js",
+        "status": "identical",
+        "source_sha256": "101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860",
+        "target_sha256": "101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/about.blade.php",
+        "status": "identical",
+        "source_sha256": "865dee00c57452e2f9c6ea0f45e5522cb8d034dc1249d4aa9b8793bf0ba11777",
+        "target_sha256": "865dee00c57452e2f9c6ea0f45e5522cb8d034dc1249d4aa9b8793bf0ba11777",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/activity-logs.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "174c55a8365f8d3e1b1c05aa04f3401ce6f47c239d147f87f830786b4546a07a",
+        "target_sha256": "3fe4130110608db1b8842b6856888bc7d341241e9dc12d147765ed2006b29a1d",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/akun/password.blade.php",
+        "status": "identical",
+        "source_sha256": "3141090f13d1330e3c66c2f2e28738a3c1c752824a5d7c47de8ef43754fdb20b",
+        "target_sha256": "3141090f13d1330e3c66c2f2e28738a3c1c752824a5d7c47de8ef43754fdb20b",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/home.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "94a9aa022ec9c64ae8c2fe3a4736948533af8bda18941c106d6c8974bae56a1f",
+        "target_sha256": "7e8d6c4b61472500a8c072dd5478444065a864a068c4730726811d40d171e8e0",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/jenis-tiket.blade.php",
+        "status": "identical",
+        "source_sha256": "62711f24be4ad074746124fb42fd2f26bec46e0efdd8a5a5ba1e6f28fd0ab3f6",
+        "target_sha256": "62711f24be4ad074746124fb42fd2f26bec46e0efdd8a5a5ba1e6f28fd0ab3f6",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/konser-create.blade.php",
+        "status": "identical",
+        "source_sha256": "7b0c85e78be0b5ca56ad4854dab028550cd49e86e4a64d05627545cc528c10cf",
+        "target_sha256": "7b0c85e78be0b5ca56ad4854dab028550cd49e86e4a64d05627545cc528c10cf",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/konser-detail.blade.php",
+        "status": "identical",
+        "source_sha256": "b4f5c9a7399549cec878ba8369bf03eafb3d9887e979e2a861cdb59ba0b286d9",
+        "target_sha256": "b4f5c9a7399549cec878ba8369bf03eafb3d9887e979e2a861cdb59ba0b286d9",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/konser-edit.blade.php",
+        "status": "identical",
+        "source_sha256": "2f2232c678ce1b3dccf11570c430b5bc72565e051db0e5b1f9b6f50f3c73794a",
+        "target_sha256": "2f2232c678ce1b3dccf11570c430b5bc72565e051db0e5b1f9b6f50f3c73794a",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/konser.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "769a5164a4d6cc581dc8eb699558243e7f1036418f6be92f99f3822aa3203340",
+        "target_sha256": "5df052cf98e0f91ec5d9899505ac16c39153f68ea3a081c5d16e4923fad34bdb",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/kontak.blade.php",
+        "status": "identical",
+        "source_sha256": "36f9cd51c461cf50ae4bbfd20258623a5cf43123288d139dbada0cbc4b36e95c",
+        "target_sha256": "36f9cd51c461cf50ae4bbfd20258623a5cf43123288d139dbada0cbc4b36e95c",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/laporan-pdf.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "98e8f0eee97bc3fae77a15e182066cebb3422eb139e32703a6908956b8ee818d",
+        "target_sha256": "23a8b72566835b82e3970b179ccf210d0f3f2a18f05bb593cd5ab226b7662698",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/laporan.blade.php",
+        "status": "identical",
+        "source_sha256": "99a4dc15e0d45dadced0222f65b6181bfcee5cd1fcd7b6988878be916404669b",
+        "target_sha256": "99a4dc15e0d45dadced0222f65b6181bfcee5cd1fcd7b6988878be916404669b",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/layouts/main.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "bd3af54ae61ca754dd243e345a274a86812c1b43bacd4a706f91b73aeba7386e",
+        "target_sha256": "74e130aef849791a1a1e675d7325679029c86e5f2d69060ce952d7b9875a8cda",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/login.blade.php",
+        "status": "identical",
+        "source_sha256": "3d93a2d31868582e0a87eeb59f265c47bcec0a3883d7ea75969a1a9ee8987fcb",
+        "target_sha256": "3d93a2d31868582e0a87eeb59f265c47bcec0a3883d7ea75969a1a9ee8987fcb",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/alert.blade.php",
+        "status": "identical",
+        "source_sha256": "11970dbb2f41ae6aae96e0e243e2aa653f5d25804695cdf772c6c0c36deb77c3",
+        "target_sha256": "11970dbb2f41ae6aae96e0e243e2aa653f5d25804695cdf772c6c0c36deb77c3",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/badge-status.blade.php",
+        "status": "identical",
+        "source_sha256": "f94f7fdd556851e4256129526baf883793523ef6f8e339e9856df1ad6ad3f5c9",
+        "target_sha256": "f94f7fdd556851e4256129526baf883793523ef6f8e339e9856df1ad6ad3f5c9",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/footer.blade.php",
+        "status": "identical",
+        "source_sha256": "e385e56148bad7db831d19e00b9e2bdb0bcc48eccf8dc3880967d06fe228afcd",
+        "target_sha256": "e385e56148bad7db831d19e00b9e2bdb0bcc48eccf8dc3880967d06fe228afcd",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/konser-feild.blade.php",
+        "status": "identical",
+        "source_sha256": "cff0385b5e32f38346fc98bc15c83f422c7c539a3e322bc519d47de2e7a287cd",
+        "target_sha256": "cff0385b5e32f38346fc98bc15c83f422c7c539a3e322bc519d47de2e7a287cd",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/konser-fields.blade.php",
+        "status": "identical",
+        "source_sha256": "e10c3d726d4bc8877c349c7377123e703d5752ea09c4c134841e8e1e72768350",
+        "target_sha256": "e10c3d726d4bc8877c349c7377123e703d5752ea09c4c134841e8e1e72768350",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/navbar.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "4f5692c991312cca35c094f65ce738d45af80a586913e549aab4fcf1966fcb90",
+        "target_sha256": "a5b840492e19acda500c125d3f264e609a3db4bb4d7d055d8ccb07eb06b4aa15",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/partials/promotor-fields.blade.php",
+        "status": "identical",
+        "source_sha256": "c9090113b181ac6af96ac303e35b905d146868a98d3203b14edfeac970ff640c",
+        "target_sha256": "c9090113b181ac6af96ac303e35b905d146868a98d3203b14edfeac970ff640c",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/public-discovery.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "1edb1c5b81c8364d9aacc2fdffc8ac2984668244bee19e80272f4a158f2d5b76",
+        "target_sha256": "21ab2a8bcafc8575125c16743d375065c1a2fb7f8f5caca9c8621a4b023b8d3d",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/partials/public-order-summary.blade.php",
+        "status": "identical",
+        "source_sha256": "70a1c8b5400bd66adcb9993a6c614b2b392fd5f78592e200803593d75ccf3618",
+        "target_sha256": "70a1c8b5400bd66adcb9993a6c614b2b392fd5f78592e200803593d75ccf3618",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/partials/sidebar.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "e5ee29c145e1c60716ed4d5f77816c1e9aa05d4e62d352e74d67a5023207e65b",
+        "target_sha256": "e16846ff35d3a269cc217112103a7039dfdd8de54b35cd48beaa017bfc3f6314",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/pesanan-cek.blade.php",
+        "status": "identical",
+        "source_sha256": "9dc3fc204a9f86b677449f5433a3a40a8f0ed32326808cd03be461721020e52f",
+        "target_sha256": "9dc3fc204a9f86b677449f5433a3a40a8f0ed32326808cd03be461721020e52f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/pesanan-conflict.blade.php",
+        "status": "identical",
+        "source_sha256": "d781761d72d48e08179e2c5310157cdc2906abd0e5a3a39f49113c01bdb3d9e6",
+        "target_sha256": "d781761d72d48e08179e2c5310157cdc2906abd0e5a3a39f49113c01bdb3d9e6",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/pesanan-create.blade.php",
+        "status": "identical",
+        "source_sha256": "33c2015ef7229d5fd3b84169e6013cb8e29e9d523a4a036c3696bd64bba35043",
+        "target_sha256": "33c2015ef7229d5fd3b84169e6013cb8e29e9d523a4a036c3696bd64bba35043",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/pesanan-konfirmasi.blade.php",
+        "status": "identical",
+        "source_sha256": "6c760457a50dd1ad3c34ce480964d77fb318790e7911a73c89d174f2fe414c2b",
+        "target_sha256": "6c760457a50dd1ad3c34ce480964d77fb318790e7911a73c89d174f2fe414c2b",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/pesanan.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "d1510b4804637d21636af8315708167c36a6d24952b1a2c65f34a0006958055b",
+        "target_sha256": "19d6e2d5e130d34018ce527de3eb2601a4fee89a086ea4d1e98de6f714e5307b",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/promotor-create.blade.php",
+        "status": "identical",
+        "source_sha256": "542cd658615010b3d9410e26c373ccdb741afccfdb7b4c8cf73b86134a1f1440",
+        "target_sha256": "542cd658615010b3d9410e26c373ccdb741afccfdb7b4c8cf73b86134a1f1440",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/promotor-edit.blade.php",
+        "status": "identical",
+        "source_sha256": "4aeaa8ae7e256f562a92350551fbffc83d861b0ff10d5bc80d6744f86e115c6b",
+        "target_sha256": "4aeaa8ae7e256f562a92350551fbffc83d861b0ff10d5bc80d6744f86e115c6b",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "resources/views/promotor.blade.php",
+        "status": "line_endings_only",
+        "source_sha256": "9ee129f024e69e1850be5286b2d3cd4d0728242dec7548e3345af28ff8c0cfa6",
+        "target_sha256": "3aff398c7da27ee5cff1eb2cadcdd40030c22989fe6e4a0b07fccfa09e8bd7b6",
+        "reason": "CRLF/LF only."
+      },
+      {
+        "path": "resources/views/welcome.blade.php",
+        "status": "identical",
+        "source_sha256": "bdb9bb7d2eecceb3581e429545b6ec96014ccab6d0ae83d4c52930e9a15f7d65",
+        "target_sha256": "bdb9bb7d2eecceb3581e429545b6ec96014ccab6d0ae83d4c52930e9a15f7d65",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "routes/api.php",
+        "status": "intentional_difference",
+        "source_sha256": "a243dd5e879d6b62a6ce81d65a1f2d0ee6e214cd1c3af60cb0b00ef099d367ba",
+        "target_sha256": "61c93b61371510f4ea81045d141e2daa86e91478d4f992f8aea60b8dcea2d1d4",
+        "reason": "Source ability/authentication middleware fully adopted; Pint imports/formatting only."
+      },
+      {
+        "path": "routes/console.php",
+        "status": "identical",
+        "source_sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa",
+        "target_sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "routes/web.php",
+        "status": "intentional_difference",
+        "source_sha256": "ab1002ca5676f021841ae45d1d6156b3d77d752c8fc72b8c68bfe49e34fa34e5",
+        "target_sha256": "04ba13f5a6212a1998f90d99ba3eead66991909a3230bc024678351fa4a82c2e",
+        "reason": "Retain established /jenis-tiket category path; integrate auth.session; named routes and source behavior maintained."
+      },
+      {
+        "path": "storage/app/.gitignore",
+        "status": "identical",
+        "source_sha256": "993b9e3709d7b5189da331725d1169d79e561a509db2490b722b525073d2d976",
+        "target_sha256": "993b9e3709d7b5189da331725d1169d79e561a509db2490b722b525073d2d976",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/app/private/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/app/public/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/.gitignore",
+        "status": "identical",
+        "source_sha256": "37bc9570de232e9db87ce530b3e4e2d5fa8d75f3bd587069fd26e2fb4ef1ffa5",
+        "target_sha256": "37bc9570de232e9db87ce530b3e4e2d5fa8d75f3bd587069fd26e2fb4ef1ffa5",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/cache/.gitignore",
+        "status": "identical",
+        "source_sha256": "533853ce8390305dd856510063fdffdd1ae206f24c03b9294542d3cfe5c3e33a",
+        "target_sha256": "533853ce8390305dd856510063fdffdd1ae206f24c03b9294542d3cfe5c3e33a",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/cache/data/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/cache/locks/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/sessions/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/testing/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/framework/views/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "storage/logs/.gitignore",
+        "status": "identical",
+        "source_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "target_sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "tests/Feature/ActivityLogTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "1b8f5d98e23ec7ac332849d67b08c20764cd03ebdcc36b7b8d38b23b9909da7d",
+        "target_sha256": "31caefc371447828e0e38b22411bdd62e4076bf572089742cf9f5665854d6a0f",
+        "reason": "Retain extra no-op regression, target category path, explicit source admin abilities and bearer rejection; formatting."
+      },
+      {
+        "path": "tests/Feature/ActivityMigrationTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "26a89014301d0afdeb6810f0a68521c072106bfb0e2783673358dce18d3001d8",
+        "target_sha256": "b30cfe405a90a4eccadb8204525e440731d1133ecb5a0f6672055844ed95fdf8",
+        "reason": "Retain extra index/rollback regression and target test setup; DatabaseSafety enforced by TestCase."
+      },
+      {
+        "path": "tests/Feature/ApiAuthorizationTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "79007efba40554e80071c7a083566b8b52632838214a4891e13302fc3e2b3782",
+        "target_sha256": "f76998ff5a1a3ad5b52c970201bbdb9643830e347a9cbc3fc243b97407a54ff5",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/AuthenticationSecurityTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "c98870b865bb97c0328520252394d4b09df494ea14b7fb25e548e7b19fe079a2",
+        "target_sha256": "88a0d8c19a57519ee7b34187636dee434866441f61905f34eb3ddc5bd0ef55b2",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/BookingIdempotencyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "aac118ef2a27dd17795104008ad7b04e29978d8ada3a6f3526132019f23772e6",
+        "target_sha256": "c0709a399fa9fa2cc01f5f11c9ff5315f91d9b4880ea6631ebc70bf495fdd03f",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/DatabaseSafetyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "9f1366525406bc84e9f1668659d4e8fa83d63e747d3bf632ae03fb4d82853c62",
+        "target_sha256": "864bdd5cf72a1a6ea0228537f78b504aa5dc9f968a0c9f8a05e4b64a039c044c",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/ExistingFlowsRegressionTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "25ff0be5757f798f95d2f85942c916de90b34baeee6cc19a69ed5d76eb10cb11",
+        "target_sha256": "3bf1189d4f5574dcd81fa14183606fe48852ba42d394eeb8b73ab198ba3158a8",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/HapusKonserTest.php",
+        "status": "identical",
+        "source_sha256": "6a5961f88dcc7433f5dae40aa9edd2ba328ae1046c0277226e1c465d3b774c9b",
+        "target_sha256": "6a5961f88dcc7433f5dae40aa9edd2ba328ae1046c0277226e1c465d3b774c9b",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "tests/Feature/IntegrationSecurityTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "b60416ed7bbd92777477fda963b1da881e79322b754fbe0c122dd22cd38ecfd7",
+        "target_sha256": "4096414299b85e85c92d1f7c599fd4043377a6bcb53ed119ac96665f4e83f48b",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/InventoryConsistencyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "a90dcf00dcc912c4715255a12404dba269fb5bb2d6747bd9f5f83bf17520438f",
+        "target_sha256": "4c2f67d365c0f1d4677ec18bd520ef31ea94d8f300d046e3d9975f2f64adfe63",
+        "reason": "Source purchase-cap assertion integrated; otherwise imports/Pint formatting."
+      },
+      {
+        "path": "tests/Feature/KategoriTiketTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "d80df2dd9e540468c2a839ec8b55c059081db7bc8acab3dd82591d59b0531917",
+        "target_sha256": "8fa6a1bdbe31c43560bde6fefc28d4b2f3223cec57861b9b7b1ad7e2e07c044a",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/MigrationUpgradeTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "12f07285a977f1a3303c5942220982f0d0d00b469050a247866160ed98279311",
+        "target_sha256": "4a998680087591fe32e6db70bf3aa614a3bd9e1a2c92ea44fe2d21528a886faa",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/MySqlActivityConcurrencyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "eccdc0691e23011832f768777bde7a73e4ea3e1dc51d0e9240e08da0f6c95bcc",
+        "target_sha256": "954676fc6a491a53236cbb0caab80e3d2535b00f0c70df3a898c144d024ea8a3",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/MySqlConcurrencyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "4f7cafd33d6b158e809d7a53e22c6f310e8bf51bb75f4d9a55310825b8f38dc8",
+        "target_sha256": "ea40ea5e6eda803f21d60a1797bfb07b7f5bee0d13db46c73eac6063b0fda03f",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/PembatasanPembelianTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "8625d8eef3fa06547d0be32cbf214760a24cc2bd3ed282dbfe3b2eacb0c507ac",
+        "target_sha256": "17498fd947a6f48463ee33ccf1280a989e27e838b11e17fa41bd6c2fa70c3c12",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/PublicOrderTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "c3efc838a7663c0b28210b7f65ab1a93860efe6b075bd16b9c2522bf981c91eb",
+        "target_sha256": "c864672619c7b0cd5f761de05023909df8218e95632eb321ccc3a136797b2858",
+        "reason": "Preserve target checkout/privacy/validation/Blade coverage and explicit web guard; source replay/conflict covered in BookingIntegrationTest."
+      },
+      {
+        "path": "tests/Feature/ReportConsistencyTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "c8e6ed84ea3267c316e3a1e759b584a396626f13ba5728144797dabe431b7094",
+        "target_sha256": "2df0171b14b1fac2e446d7afb44a14fe024bd078ba01ebd010890240ab018bdd",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Feature/RiwayatPesananTest.php",
+        "status": "intentional_difference",
+        "source_sha256": "7fb926f2cfcf61f18170939b8e38d10b2f6ec370f8074255d9ac8a7595e48183",
+        "target_sha256": "7e63b9691270803822cde42464263ed38bfc45669482abff3d7a036b8424f252",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Support/CreatesBookingFixtures.php",
+        "status": "identical",
+        "source_sha256": "fcfbed9258872767a0427218300adcd17ab04ab91389efcb48a6f07be40a8a83",
+        "target_sha256": "fcfbed9258872767a0427218300adcd17ab04ab91389efcb48a6f07be40a8a83",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "tests/Support/DatabaseSafety.php",
+        "status": "identical",
+        "source_sha256": "9fc3eee5172a0b7259927ea68df511551ce9cfbd15f4bd3a7ec440dee163120f",
+        "target_sha256": "9fc3eee5172a0b7259927ea68df511551ce9cfbd15f4bd3a7ec440dee163120f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "tests/Support/EnforcedCsrf.php",
+        "status": "intentional_difference",
+        "source_sha256": "8ba5ab8f7717815bb4287d29c813b4bda90d2f9eb23c55f46d00a2a2a44a74e5",
+        "target_sha256": "4d55ddf85097c235985213984ee4870a86beaca010bf78a242af311f2aa91a8d",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Support/activity-worker.php",
+        "status": "intentional_difference",
+        "source_sha256": "301b99a67eabc2e7b7b6dca59d7055f0802afe9ae9aac141fbe962745acf2008",
+        "target_sha256": "926835e9fa88d1b7f117e444eae51526e45cf5e4bc8d79901be7b34fb847d8ff",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/Support/booking-worker.php",
+        "status": "identical",
+        "source_sha256": "8f2b0299e4683276650430b04c47515c4aa235cc68fa5109027ec276639aa15f",
+        "target_sha256": "8f2b0299e4683276650430b04c47515c4aa235cc68fa5109027ec276639aa15f",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "tests/TestCase.php",
+        "status": "intentional_difference",
+        "source_sha256": "ce7eb98073df3ef49d552868cf5d2006625868103f7c0563ea67165bc29edbbd",
+        "target_sha256": "8021dd733a0caae1f61a429d9926ccdffdedec85c4c267b1bc71e6060cec74b7",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/http-smoke.mjs",
+        "status": "intentional_difference",
+        "source_sha256": "c54ea3c5228496d986e7a38b7204d5d3912949945c6a11b521454e4cf05d7b60",
+        "target_sha256": "e00c74be1f5d34390ff396dd516d4de5467ce836d98175317ae995a5378b4d4a",
+        "reason": "Require disposable schema marker; verify test HTTP nonce; bounded process cleanup; no developer DB fallback."
+      },
+      {
+        "path": "tests/run-mysql.php",
+        "status": "intentional_difference",
+        "source_sha256": "95a56f744dbe0ec9d01ce2bda7d8159215b8f8827d37c7a76f31f90f42d40b81",
+        "target_sha256": "d4c20def91a266a162296bed18f9d9b380681be4231b3a7c2c0e022277a7967b",
+        "reason": "Source coverage retained; target path/fixtures and Pint/FQCN formatting preserved. Additional target tests are not removed."
+      },
+      {
+        "path": "tests/validate-postman.mjs",
+        "status": "identical",
+        "source_sha256": "7d1867f580ed084bb61c84e2f1e23234fe4d57a07d6ec5a91024eb6b274cae38",
+        "target_sha256": "7d1867f580ed084bb61c84e2f1e23234fe4d57a07d6ec5a91024eb6b274cae38",
+        "reason": "Byte-identical to source."
+      },
+      {
+        "path": "vite.config.js",
+        "status": "identical",
+        "source_sha256": "f413e14379e2db8b200c63a6326b925f6d47cc0df458c77bfe188cfc23e8081f",
+        "target_sha256": "f413e14379e2db8b200c63a6326b925f6d47cc0df458c77bfe188cfc23e8081f",
+        "reason": "Byte-identical to source."
+      }
+    ]
+  }
+}

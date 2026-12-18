@@ -3,15 +3,34 @@
 namespace Tests\Feature;
 
 use App\Models\Pesanan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\Support\CreatesBookingFixtures;
+use Tests\Support\DatabaseSafety;
 use Tests\TestCase;
 
 class BookingMigrationTest extends TestCase
 {
-    use CreatesBookingFixtures, RefreshDatabase;
+    use CreatesBookingFixtures;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        DatabaseSafety::assertSafe($this->app);
+        Artisan::call('migrate:fresh', ['--force' => true]);
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->app) {
+            DatabaseSafety::assertSafe($this->app);
+            Artisan::call('migrate:fresh', ['--force' => true]);
+            RefreshDatabaseState::$migrated = false;
+        }
+        parent::tearDown();
+    }
 
     public function test_upgrade_preserves_legacy_orders_and_nullable_keys_and_rolls_back(): void
     {

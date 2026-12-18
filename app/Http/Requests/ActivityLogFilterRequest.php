@@ -4,26 +4,11 @@ namespace App\Http\Requests;
 
 use App\Services\ActivityLogService;
 use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\Rule;
 
-class ActivityLogFilterRequest extends FormRequest
+class ActivityLogFilterRequest extends ReportFilterRequest
 {
-    public function authorize(): bool
-    {
-        return true; // Route requires authenticated admin session.
-    }
-
-    public function withValidator($validator): void
-    {
-        $validator->after(function ($validator) {
-            if (! $validator->errors()->hasAny(['dari', 'sampai']) && $this->filled('dari') && $this->filled('sampai') && $this->input('sampai') < $this->input('dari')) {
-                $validator->errors()->add('sampai', 'Tanggal akhir harus sama atau setelah tanggal awal.');
-            }
-        });
-    }
-
     public function rules(): array
     {
         return [

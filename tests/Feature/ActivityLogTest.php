@@ -10,6 +10,7 @@ use App\Services\ActivityLogService;
 use App\Services\AdminCatalogService;
 use App\Services\PesananService;
 use App\Services\TicketInventoryService;
+use App\Support\AdminAbilities;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -111,7 +112,7 @@ class ActivityLogTest extends TestCase
         $order = app(PesananService::class)->buat($concert, $this->payload($category));
         $cancelOrder = app(PesananService::class)->buat($concert, $this->payload($category));
         $user = User::factory()->create();
-        $headers = ['Authorization' => 'Bearer '.$user->createToken('fixture', ['*'])->plainTextToken];
+        $headers = ['Authorization' => 'Bearer '.$user->createToken('fixture', AdminAbilities::ALL)->plainTextToken];
         $created = $this->postJson('/api/konser', $this->concertData($concert), $headers)->assertCreated()->json('data.id');
         $this->putJson('/api/konser/'.$created, array_replace($this->concertData($concert), ['nama' => 'Updated via API']), $headers)->assertOk();
         $this->deleteJson('/api/konser/'.$created, [], $headers)->assertNoContent();
@@ -128,7 +129,7 @@ class ActivityLogTest extends TestCase
         $this->postJson('/api/konser', [])->assertUnauthorized();
         $user = User::factory()->create();
         $headers = ['Authorization' => 'Bearer '.$user->createToken('fixture', ['pesanan:baca'])->plainTextToken];
-        $this->getJson('/api/admin/pesanan', ['Authorization' => 'Bearer '.$user->createToken('no-abilities', [])->plainTextToken])->assertForbidden();
+        $this->patchJson('/api/pesanan/'.$order->id.'/bayar', [], $headers)->assertForbidden();
         $this->actingAs($user, 'web');
         $this->post('/konser', [])->assertSessionHasErrors();
         $this->delete('/konser/'.$concert->id)->assertSessionHas('error');

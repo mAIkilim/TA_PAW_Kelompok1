@@ -1,0 +1,19 @@
+{
+  "markdown_files": 18,
+  "broken_local_links": [],
+  "json_files": 10,
+  "php_syntax_files": 45,
+  "secret_pattern_matches": [
+    {
+      "file": "react/tests/config.test.mjs",
+      "kind": "credential-url"
+    }
+  ],
+  "matches_reviewed_as": "Synthetic negative test URL; no real credential detected",
+  "readme_sections": 12,
+  "readme_private_paths": 0,
+  "changed_or_new_files": 76,
+  "migration_changes": [],
+  "source_status": "clean",
+  "qa_database_cleanup": "0 QA schemas remaining; dedicated MariaDB stopped after identity verification"
+}
