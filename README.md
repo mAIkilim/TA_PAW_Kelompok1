@@ -23,7 +23,7 @@ Aplikasi menggunakan database MySQL yang terhubung dengan backend Laravel di Rai
 - Autentikasi administrator, validasi login, pembatasan percobaan, serta pencabutan token saat pergantian password.
 - CRUD konser dan promotor.
 - **A:** kategori tiket, harga per kategori, agregat stok, dan transaksi inventory.
-- **I:** batas pembelian dari konfigurasi server, action key, dan idempotency agar pengiriman ulang tidak menggandakan pesanan.
+- **I:** batas pembelian dari konfigurasi server, action key, dan idempotency agar pengiriman ulang tidak menggandakan pesanan. Batas pembelian maksimal 5 tiket per pesanan, berlaku pada Laravel Blade dan API.
 - **G:** kode pesanan 12 karakter, konfirmasi dan guest tracking dengan respons publik tanpa identitas pelanggan.
 - **J:** riwayat aktivitas admin atomik, penyaringan data sensitif, filter WIB, pencarian, dan pagination.
 - Laporan penjualan terfilter yang konsisten pada Blade, API, dan ekspor PDF.
