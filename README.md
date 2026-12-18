@@ -6,6 +6,18 @@ Platform penjualan tiket konser dengan antarmuka pelanggan React dan panel admin
 
 TiketWar dikembangkan untuk Tugas Akhir Praktikum Pemrograman Aplikasi Web (PAW), Kelompok 1, Universitas Atma Jaya Yogyakarta. Pelanggan dapat mencari konser, memilih kategori tiket, memesan tanpa akun, dan memantau status melalui kode pesanan.
 
+## Demo Online
+
+TiketWar telah di-deploy menggunakan Railway.
+
+| Layanan | Link |
+| --- | --- |
+| Aplikasi Pelanggan (React) | [Buka TiketWar](https://tiketwar-customer-production.up.railway.app/) |
+| Panel Administrator (Laravel) | [Login Admin](https://tiketwar-admin-production.up.railway.app/login) |
+| REST API | [API Katalog Konser](https://tiketwar-admin-production.up.railway.app/api/konser) |
+
+Aplikasi menggunakan database MySQL yang terhubung dengan backend Laravel di Railway.
+
 ## Fitur Utama
 
 - Autentikasi administrator, validasi login, pembatasan percobaan, serta pencabutan token saat pergantian password.
@@ -106,7 +118,7 @@ Hasil release 18 Desember 2026:
 | Composer validate/platform/audit | Lulus; audit tanpa advisory atau abandoned package |
 | React npm audit | 0 vulnerability |
 
-Browser acceptance/responsive dan build container belum diverifikasi: browser host tidak tersedia dan Docker daemon tidak berjalan. Tidak ada deployment dilakukan. Rincian hasil, perbedaan sumber, serta batas pengujian ada di [laporan final release](docs/FINAL_RELEASE_REPORT.md).
+Build container dan deployment berhasil dilakukan pada Railway. Pengujian menyeluruh terhadap responsivitas browser production belum didokumentasikan. Rincian pengujian tersedia pada [laporan final release](docs/FINAL_RELEASE_REPORT.md).
 
 ## Video Presentasi
 
@@ -118,7 +130,7 @@ Konfigurasi Railway tersedia pada [deploy/README.md](deploy/README.md), dengan D
 
 Build frontend membutuhkan `VITE_API_BASE` dan `VITE_LARAVEL_URL` publik. Migration/seeder tidak berjalan otomatis saat image build atau startup. Skrip `php deploy/initialize.php` hanya untuk operator setelah verifikasi target dan backup; guard membatasi host internal Railway dan database yang ditentukan. Seeding hanya diperbolehkan pada database baru yang kosong. Jangan menjalankan `migrate:fresh` pada production.
 
-**Status:** konfigurasi tersedia dan ditinjau; container build, health check Railway, serta URL production belum diverifikasi pada release ini. Tidak ada URL deployment yang dinyatakan aktif.
+**Status:** Berhasil di-deploy pada Railway, 18 Desember 2026. Layanan Laravel, React, dan MySQL aktif. Database telah diinisialisasi menggunakan migration dan seeder.
 
 ## Anggota Kelompok
 
