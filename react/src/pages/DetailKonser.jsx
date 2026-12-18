@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ambilJson, rupiah } from '../api.js';
 import { bookingAttempt, checkoutState, newActionKey, quantityLimit, saveCheckout } from '../booking.js';
+import { useDiscovery } from '../context/DiscoveryContext.jsx';
 
 const formAwal = {
     ticket_type_id: '',
@@ -34,6 +35,7 @@ const labelStatus = {
 
 export default function DetailKonser() {
     const { id } = useParams();
+    const { cobaLagi: refreshCatalogue } = useDiscovery();
     const actionKey = useRef(null);
     const attempt = useRef(null);
     const inFlight = useRef(false);
@@ -135,6 +137,7 @@ export default function DetailKonser() {
             );
 
             saveCheckout(checkoutId, { key, state: 'complete', result: hasil.data });
+            refreshCatalogue();
             if (activeConcert.current !== checkoutId || inFlight.current !== flight) return;
             setPesanSukses(hasil.data);
             attempt.current = null;

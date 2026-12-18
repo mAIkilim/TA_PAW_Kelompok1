@@ -12,7 +12,7 @@
 </ul></div>
 @endif
 <div class="card mb-4"><div class="card-header">Filter Aktivitas</div><div class="card-body">
-    <form action="{{ route('activity-logs.index') }}" method="GET" class="row g-3 align-items-end">
+    <form action="{{ route('activity-logs.index') }}" method="GET" class="admin-filter-grid activity-filter-grid">
         <div class="col-sm-6 col-xl-2"><label for="activity-start" class="form-label">Dari tanggal</label>
             <input id="activity-start" type="date" name="dari" class="form-control" value="{{ $filters['dari'] ?? '' }}"></div>
         <div class="col-sm-6 col-xl-2"><label for="activity-end" class="form-label">Sampai tanggal</label>

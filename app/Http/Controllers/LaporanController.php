@@ -13,6 +13,7 @@ class LaporanController extends Controller
 {
     public function index(Request $request): View
     {
+        $filters = $request->only(['status', 'dari', 'sampai']);
         $daftarPesanan = $this->pesananTerfilter($request)->latest()->get();
 
         // Kartu ringkasan: dihitung dari seluruh pesanan, tidak terpengaruh filter.
@@ -23,16 +24,17 @@ class LaporanController extends Controller
             ->pluck('jumlah', 'status');
 
         return view('laporan', compact(
-            'daftarPesanan', 'totalPesanan', 'pendapatan', 'perStatus'
+            'daftarPesanan', 'totalPesanan', 'pendapatan', 'perStatus', 'filters'
         ));
     }
 
     public function pdf(Request $request)
     {
+        $filters = $request->only(['status', 'dari', 'sampai']);
         $daftarPesanan = $this->pesananTerfilter($request)->latest()->get();
         $pendapatan = $daftarPesanan->where('status', Pesanan::LUNAS)->sum('total');
 
-        $pdf = Pdf::loadView('laporan-pdf', compact('daftarPesanan', 'pendapatan'))
+        $pdf = Pdf::loadView('laporan-pdf', compact('daftarPesanan', 'pendapatan', 'filters'))
             ->setPaper('a4', 'portrait');
 
         return $pdf->download('laporan-pesanan.pdf');
@@ -41,7 +43,7 @@ class LaporanController extends Controller
     // Satu sumber filter untuk dashboard, PDF, dan (nanti) CSV.
     private function pesananTerfilter(Request $request): Builder
     {
-        return Pesanan::with('konser')
+        return Pesanan::with('konser', 'ticketType')
             ->when($request->query('status'), function ($query, $status) {
                 $query->where('status', $status);
             })
