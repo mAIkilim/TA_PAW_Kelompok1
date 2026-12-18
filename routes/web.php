@@ -6,6 +6,7 @@ use App\Http\Controllers\KonserController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PromotorController;
+use App\Http\Controllers\PublicOrderController;
 use App\Http\Controllers\TicketTypeController;
 use App\Models\Konser;
 use App\Models\Promotor;
@@ -89,3 +90,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
 });
+
+Route::get('/pesanan/konfirmasi', [PublicOrderController::class, 'confirmation'])->name('pesanan.konfirmasi');
+Route::get('/cek-pesanan', [PublicOrderController::class, 'tracking'])->name('pesanan.cek');
+Route::post('/cek-pesanan', [PublicOrderController::class, 'tracking'])->middleware('throttle:order-lookup')->name('pesanan.cari');

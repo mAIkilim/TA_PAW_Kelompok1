@@ -69,14 +69,14 @@ class KategoriTiketIntegrationTest extends TestCase
         $this->assertSame(10, $concert->fresh()->sisa);
     }
 
-    public function test_feature_a_accepts_booking_without_i_g_j(): void
+    public function test_feature_a_accepts_booking_without_i_j(): void
     {
         [$concert, $category] = $this->concert(20);
         $this->postJson("/api/konser/$concert->id/pesanan", $this->payload($category, 6))->assertCreated()->assertJsonPath('data.jumlah', 6);
         $this->assertSame(14, $category->fresh()->sisa);
         $this->assertFalse(Schema::hasTable('activity_logs'));
         $this->assertFalse(Schema::hasColumn('pesanans', 'booking_key_hash'));
-        $this->assertFalse(Route::has('pesanan.konfirmasi'));
+        $this->assertTrue(Route::has('pesanan.konfirmasi'));
     }
 
     public function test_blade_pages_expose_category_price_and_stock(): void

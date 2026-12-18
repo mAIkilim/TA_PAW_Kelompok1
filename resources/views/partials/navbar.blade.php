@@ -4,6 +4,7 @@
         <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a></li>
             <li class="nav-item"><a class="nav-link {{ request()->routeIs('konser.*') ? 'active' : '' }}" href="{{ route('konser.index') }}">Konser</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ route('pesanan.cek') }}">Cek Pesanan</a></li>
             @auth
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}" href="{{ route('pesanan.index') }}">Pesanan</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}" href="{{ route('laporan.index') }}">Laporan</a></li>

@@ -24,7 +24,7 @@ class KategoriTiketTest extends TestCase
             'email' => 'budi@mail.test',
             'jumlah' => 2,
             'ticket_type_id' => $vip->id,
-        ])->assertRedirect(route('pesanan.index'));
+        ])->assertRedirect(route('pesanan.konfirmasi'));
 
         $this->assertDatabaseHas('pesanans', [
             'ticket_type_id' => $vip->id,

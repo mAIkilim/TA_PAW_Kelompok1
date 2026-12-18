@@ -45,3 +45,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
         ->whereNumber('pesanan')->name('api.pesanan.batal');
 });
+
+Route::get('/pesanan/cek/{kode?}', [PesananController::class, 'cek'])->middleware('throttle:order-lookup')->name('api.pesanan.cek');

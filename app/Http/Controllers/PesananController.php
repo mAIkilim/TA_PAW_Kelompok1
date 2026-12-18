@@ -31,8 +31,9 @@ class PesananController extends Controller
     {
         $pesanan = $this->orders->buat($konser, $request->all());
 
-        return redirect()->route('pesanan.index')
-            ->with('success', 'Pesanan berhasil dibuat. Status: menunggu bayar.');
+        $request->session()->put('last_booking_code', $pesanan->kode_pesanan);
+
+        return redirect()->route('pesanan.konfirmasi');
     }
 
     public function bayar(Pesanan $pesanan): RedirectResponse

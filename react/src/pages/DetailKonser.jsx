@@ -101,8 +101,8 @@ export default function DetailKonser() {
 
                 {pesanSukses && (
                     <p className="state state-sukses">
-                        Pesanan #{pesanSukses.id} berhasil dibuat. Status: {pesanSukses.status}, total{' '}
-                        {rupiah(pesanSukses.total)}.
+                        Pesanan {pesanSukses.kode_pesanan} berhasil dibuat. Status: {pesanSukses.status}, total{' '}
+                        {rupiah(pesanSukses.total)}. Simpan kode ini. <Link to="/cek-pesanan">Cek Pesanan</Link>
                     </p>
                 )}
                 {pesanGalat && <p className="state state-error">{pesanGalat}</p>}
